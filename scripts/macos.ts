@@ -111,6 +111,15 @@ const sections: Record<string, string[]> = {
     'defaults write com.apple.SoftwareUpdate CriticalUpdateInstall -int 1',
   ],
 
+  'Developer tools': [
+    // Safari ▸ Develop ▸ Allow Remote Automation — lets safaridriver (WebDriver) drive Safari
+    'sudo safaridriver --enable',
+    // Let coding agents (Claude Code's `xcode` MCP server, via xcrun mcpbridge) talk to Xcode
+    'defaults write com.apple.dt.Xcode IDEAllowUnauthenticatedAgents -bool true',
+    // Show build durations in Xcode's toolbar
+    'defaults write com.apple.dt.Xcode ShowBuildOperationDuration -bool true',
+  ],
+
   Misc: [
     // Don’t offer new disks for Time Machine backup
     'defaults write com.apple.TimeMachine DoNotOfferNewDisksForBackup -bool true',
@@ -133,3 +142,6 @@ for (const app of ['Finder', 'Dock', 'SystemUIServer']) {
 }
 
 console.log('\n✨ Done. Some changes need a logout/restart to take effect.');
+console.log('   One manual step (Safari keeps its settings in a sandbox the shell cannot write):');
+console.log('   Safari ▸ Settings ▸ Advanced ▸ "Show features for web developers" — for the Develop menu,');
+console.log('   Web Inspector, and inspecting Safari in the iOS simulator.');
