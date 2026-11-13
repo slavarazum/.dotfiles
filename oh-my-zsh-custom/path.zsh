@@ -1,6 +1,3 @@
-# Custom binaries from the dotfiles repo
-export PATH="$DOTFILES/oh-my-zsh-custom/bin:$PATH"
-
 # Auto-add ./node_modules/.bin to PATH when present, so locally
 # installed CLI tools (vitest, eslint, etc.) run without pnpm exec.
 autoload -Uz add-zsh-hook

@@ -14,7 +14,7 @@ alias cb='git fetch -p && git branch --merged | grep -vE "(^\*|main|master)" | x
 
 # System
 alias src="cd ~/Development/code"
-alias copyssh="pbcopy < $HOME/.ssh/id_ed25519.pub"
+alias copyssh="pbcopy < $HOME/.ssh/id_1password.pub"
 alias rmds="find . -name '.DS_Store' -type f -delete"
 
 init_repo() {
