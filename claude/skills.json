@@ -1,0 +1,226 @@
+{
+  "agents": [
+    "amp",
+    "claude-code",
+    "cline",
+    "codex",
+    "cursor",
+    "droid",
+    "gemini-cli",
+    "github-copilot",
+    "kilo",
+    "kimi-code-cli",
+    "opencode",
+    "warp",
+    "zed"
+  ],
+  "sources": {
+    "addyosmani/web-quality-skills": [
+      "core-web-vitals",
+      "web-quality-audit"
+    ],
+    "antfu/skills": [
+      "antfu",
+      "antfu-create-pr",
+      "nitro",
+      "nuxt",
+      "pinia",
+      "pnpm",
+      "vite",
+      "vitepress",
+      "vitest",
+      "vue"
+    ],
+    "anthropics/skills": [
+      "frontend-design",
+      "webapp-testing"
+    ],
+    "better-auth/skills": [
+      "better-auth-best-practices",
+      "better-auth-security-best-practices"
+    ],
+    "cloudai-x/threejs-skills": [
+      "threejs-animation",
+      "threejs-fundamentals",
+      "threejs-geometry",
+      "threejs-interaction",
+      "threejs-lighting",
+      "threejs-loaders",
+      "threejs-materials",
+      "threejs-postprocessing",
+      "threejs-shaders",
+      "threejs-textures"
+    ],
+    "cloudflare/skills": [
+      "web-perf"
+    ],
+    "coreyhaines31/marketingskills": [
+      "ab-testing",
+      "ad-creative",
+      "ads",
+      "ai-seo",
+      "analytics",
+      "attribution",
+      "churn-prevention",
+      "co-marketing",
+      "cold-email",
+      "community-marketing",
+      "competitor-profiling",
+      "competitors",
+      "content-strategy",
+      "copy-editing",
+      "copywriting",
+      "cro",
+      "customer-research",
+      "directory-submissions",
+      "emails",
+      "events",
+      "free-tools",
+      "image",
+      "influencer-marketing",
+      "launch",
+      "lead-magnets",
+      "marketing-council",
+      "marketing-ideas",
+      "marketing-loops",
+      "marketing-plan",
+      "marketing-psychology",
+      "offers",
+      "onboarding",
+      "paywalls",
+      "popups",
+      "pricing",
+      "product-marketing",
+      "programmatic-seo",
+      "prospecting",
+      "public-relations",
+      "referrals",
+      "revops",
+      "sales-enablement",
+      "schema",
+      "seo-audit",
+      "signup",
+      "site-architecture",
+      "social",
+      "video"
+    ],
+    "currents-dev/playwright-best-practices-skill": [
+      "playwright-best-practices"
+    ],
+    "emilkowalski/skill": [
+      "animate",
+      "animation-performance",
+      "animation-vocabulary",
+      "apple-design",
+      "break-ui",
+      "emil-design-eng",
+      "find-animation-opportunities",
+      "improve-animations",
+      "mobile-native",
+      "prototype",
+      "review-animations"
+    ],
+    "fallow-rs/fallow": [
+      "fallow",
+      "fallow-setup"
+    ],
+    "GoogleChrome/modern-web-guidance": [
+      "modern-web-guidance"
+    ],
+    "jakubkrehel/skills": [
+      "better-accessibility",
+      "better-colors",
+      "better-interface",
+      "better-layout",
+      "better-typography",
+      "better-ui",
+      "better-writing",
+      "break",
+      "build-design",
+      "explain-interface",
+      "interface-review",
+      "state-machine",
+      "variant"
+    ],
+    "kucherenko/jscpd": [
+      "dry-refactoring"
+    ],
+    "Leonxlnx/taste-skill": [
+      "brandkit",
+      "design-taste-frontend",
+      "full-output-enforcement",
+      "high-end-visual-design",
+      "imagegen-frontend-mobile",
+      "imagegen-frontend-web",
+      "industrial-brutalist-ui",
+      "minimalist-ui",
+      "redesign-existing-projects"
+    ],
+    "mattpocock/skills": [
+      "codebase-design",
+      "diagnosing-bugs",
+      "domain-modeling",
+      "grill-me",
+      "grill-with-docs",
+      "grilling",
+      "handoff",
+      "improve-codebase-architecture",
+      "research",
+      "setup-pre-commit",
+      "tdd",
+      "teach",
+      "to-questionnaire",
+      "to-spec",
+      "to-tickets",
+      "triage",
+      "writing-for-agents"
+    ],
+    "onmax/nuxt-skills": [
+      "nuxt-better-auth",
+      "nuxt-content",
+      "nuxt-i18n",
+      "nuxt-modules",
+      "nuxt-seo",
+      "nuxt-studio",
+      "nuxthub",
+      "regle"
+    ],
+    "pbakaus/impeccable": [
+      "impeccable"
+    ],
+    "raphaelsalaja/userinterface-wiki": [
+      "userinterface-wiki"
+    ],
+    "shadcn/improve": [
+      "improve"
+    ],
+    "vercel-labs/agent-browser": [
+      "agent-browser"
+    ],
+    "vercel-labs/agent-skills": [
+      "deploy-to-vercel",
+      "web-design-guidelines"
+    ],
+    "vercel-labs/portless": [
+      "oauth",
+      "portless"
+    ],
+    "vercel-labs/skills": [
+      "find-skills"
+    ],
+    "vercel-labs/vgpu": [
+      "vgpu"
+    ],
+    "vuejs-ai/skills": [
+      "create-adaptable-composable",
+      "vue-best-practices",
+      "vue-debug-guides",
+      "vue-pinia-best-practices",
+      "vue-router-best-practices",
+      "vue-testing-best-practices"
+    ],
+    "vueuse/skills": [
+      "vueuse-functions"
+    ]
+  }
+}

@@ -4,6 +4,7 @@
 import { existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname, join, relative } from 'node:path';
 import { alwaysOn, miseShims, onDemand, putServer, removeServer, storedServers } from './lib/mcp.ts';
+import { readLock, readManifest } from './lib/skills.ts';
 import { dryRun, home, link, mergeJson, ok, probe, run, step, warn } from './lib/utils.ts';
 
 // The repo root, wherever it was cloned (bootstrap.sh uses ~/Development/.dotfiles)
@@ -149,6 +150,29 @@ const pnpmGlobals = probeJson<{ dependencies?: Record<string, unknown> }[]>('pnp
 );
 const shadowed = pnpmGlobals.filter((name) => miseNpmTools.includes(name));
 if (shadowed.length > 0) run(`pnpm remove -g ${shadowed.join(' ')}`);
+
+step('Installing agent skills');
+if (!probe('command -v skills').ok) {
+  incomplete = true;
+  warn('the skills CLI is not on PATH — skipping; it comes from mise');
+} else {
+  const wanted = readManifest();
+  const installedSkills = new Set(Object.keys(readLock().skills ?? {}));
+  const wantedSkills = Object.values(wanted.sources).flat();
+  for (const [source, names] of Object.entries(wanted.sources)) {
+    const missing = names.filter((name) => !installedSkills.has(name));
+    if (missing.length === 0) continue;
+    try {
+      run(`skills add ${source} -g -y -a ${wanted.agents.join(' ')} -s ${missing.join(' ')}`);
+    } catch {
+      incomplete = true;
+      warn(`could not install ${missing.join(', ')} from ${source}`);
+    }
+  }
+  if (wantedSkills.every((name) => installedSkills.has(name))) ok(`all ${wantedSkills.length} skills in claude/skills.json installed`);
+  const unrecorded = [...installedSkills].filter((name) => !wantedSkills.includes(name));
+  if (unrecorded.length > 0) warn(`${unrecorded.length} installed skill(s) not in claude/skills.json — record them: skills-save`);
+}
 
 step('Configuring Claude Code');
 // Merged, not linked: Claude Code rewrites settings.json and would replace a symlink
