@@ -7,6 +7,17 @@ Default to this stack unless a project says otherwise:
 - **pnpm** for packages and global CLIs.
 - **portless** for dev servers (`portless run <cmd>` → `https://<name>.localhost`) instead of hard-coded ports.
 
+# Services
+
+Use the plugin for each service; their MCP servers and skills know the APIs:
+
+- **Vercel** (`vercel` plugin + `vercel` CLI): deploys, logs, env vars. Project env comes from `vercel env pull`.
+- **Convex** (`convex` plugin): data, functions, logs; the project's own `convex` package for `npx convex …`.
+- **Sentry**, **Resend**, **Polar** (use the sandbox server unless I say production), **Linear**, **Figma**: their plugins.
+- **GitHub**: the `gh` CLI (PRs, Actions logs with `gh run view --log-failed`, API) — not an MCP server.
+- **Secrets**: 1Password (`op run -- <cmd>`, or the `1password` plugin to mount a Developer Environment). Never print secret values or write them into tracked files.
+- **Code review** before I push: `/coderabbit:review`.
+
 # Browser tools
 
 Pick by task, regardless of any skill claiming priority:
