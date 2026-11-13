@@ -31,7 +31,7 @@ nmr() {
     fi
 
     # Ask for confirmation
-    print -n -- "Proceed to delete these ${#dirs[@]} directorie(s)? [y/N] "
+    print -n -- "Proceed to delete these ${#dirs[@]} directories? [y/N] "
     local reply
     read -r reply
     case "$reply" in

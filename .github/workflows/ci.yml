@@ -1,0 +1,47 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  check:
+    runs-on: macos-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0 # gitleaks scans the whole history
+          persist-credentials: false
+
+      - name: Install tools
+        run: brew install actionlint gitleaks mise pnpm shellcheck zizmor
+
+      - name: Scan for secrets
+        run: gitleaks git --redact --no-banner
+
+      - name: Lint shell scripts
+        run: |
+          shellcheck bootstrap.sh .githooks/pre-commit
+          for file in .zshrc oh-my-zsh-custom/*.zsh; do zsh -n "$file"; done
+
+      - name: Lint workflows
+        run: |
+          actionlint
+          zizmor .github/workflows
+
+      - name: Typecheck the installer
+        run: |
+          pnpm install --frozen-lockfile
+          mise exec node@lts -- pnpm typecheck
+
+      - name: Installer dry run
+        run: mise exec node@lts -- node scripts/install.ts --dry-run

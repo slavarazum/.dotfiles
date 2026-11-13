@@ -1,0 +1,10 @@
+# Global tool versions — linked to ~/.config/mise/config.toml by scripts/install.ts.
+# A project's own mise.toml, .nvmrc or .node-version overrides these inside it.
+# Docs: https://mise.jdx.dev/configuration.html
+
+[tools]
+node = "lts"
+
+[settings]
+# Honour .nvmrc / .node-version files that many projects already have
+idiomatic_version_file_enable_tools = ["node"]

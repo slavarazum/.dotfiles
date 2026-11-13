@@ -1,0 +1,11 @@
+#!/bin/sh
+# Refuse commits that contain secrets — this repo is public.
+# Enabled by scripts/install.ts (git config core.hooksPath .githooks).
+# Skip once with `git commit --no-verify` (CI still scans every push).
+
+if ! command -v gitleaks > /dev/null 2>&1; then
+  echo "pre-commit: gitleaks not installed (brew install gitleaks) — skipping secret scan" >&2
+  exit 0
+fi
+
+exec gitleaks git --staged --redact --no-banner

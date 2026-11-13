@@ -4,7 +4,7 @@
 #   curl -fsSL https://raw.githubusercontent.com/slavarazum/.dotfiles/main/bootstrap.sh | sh
 #
 # Shell, because a fresh Mac has no Node to run TypeScript with. Installs only
-# the prerequisites (Xcode CLT, Homebrew, Node) and clones the repo, then hands
+# the prerequisites (Xcode CLT, Homebrew, mise for Node) and clones the repo, then hands
 # off to scripts/install.ts — which does the actual setup.
 
 set -e
@@ -34,10 +34,10 @@ elif [ -x /usr/local/bin/brew ]; then
   eval "$(/usr/local/bin/brew shellenv)"
 fi
 
-# Node — needed to run the TypeScript installer
-if ! command -v node > /dev/null 2>&1; then
-  info "Installing Node"
-  brew install node
+# mise — provides Node, which runs the TypeScript installer
+if ! command -v mise > /dev/null 2>&1; then
+  info "Installing mise"
+  brew install mise
 fi
 
 # Clone (or reuse) the repo
@@ -50,4 +50,5 @@ else
 fi
 
 cd "$DOTFILES"
-exec node scripts/install.ts
+# node@lts matches ~/.config/mise/config.toml, which install.ts links
+exec mise exec node@lts -- node scripts/install.ts
