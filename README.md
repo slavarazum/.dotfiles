@@ -17,8 +17,14 @@ That's it. [`bootstrap.sh`](bootstrap.sh) is shell only because a fresh Mac has 
 2. installs oh-my-zsh (without touching the shell or `.zshrc`)
 3. symlinks `.zshrc`, `.gitconfig`, `.inputrc`, and `starship.toml` into `$HOME`
    — anything already there is backed up to `~/.dotfiles-backup/<timestamp>/`
+4. sets up Claude Code: merges [`.claude/settings.json`](.claude/settings.json) into `~/.claude/settings.json`,
+   installs the plugins it enables, and adds the MCP servers listed in `install.ts`
 
 If the Xcode CLT dialog appears, finish it and re-run the same command.
+
+Claude's settings are merged, not linked, because Claude Code rewrites the file on every settings change
+and replaces a symlink with a plain file. The merge only adds what's missing — a setting you changed
+locally keeps its value. Copy local changes you want to keep into the repo by hand.
 
 Already cloned? Run steps directly:
 
@@ -83,7 +89,7 @@ constructor parameter properties) and local imports need the `.ts` extension.
 | `.config/starship.toml` | Prompt with dirty/clean branch styling |
 | `.config/ghostty/config` | Ghostty terminal (Nerd Font + room for more) |
 | `.config/gh/config.yml` | GitHub CLI preferences and aliases |
-| `.claude/settings.json` | Claude Code preferences |
+| `.claude/settings.json` | Claude Code preferences and plugins — merged into `~/.claude`, not linked |
 | `.ssh/config` | 1Password SSH agent + YubiKey mode switcher |
 | `.inputrc` | Readline config for bash and other GNU-readline tools |
 

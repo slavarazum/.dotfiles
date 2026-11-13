@@ -1,11 +1,27 @@
 #!/usr/bin/env node
 // Main installer — run from the repo root: node scripts/install.ts [--dry-run]
 
-import { existsSync, mkdirSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
-import { dryRun, home, link, ok, probe, run, step, warn } from './lib/utils.ts';
+import { dryRun, home, link, mergeJson, ok, probe, run, step, warn } from './lib/utils.ts';
 
 const dotfiles = join(home, 'Development', '.dotfiles');
+
+// User-scope Claude Code MCP servers. Claude keeps them in ~/.claude.json next to
+// its own state, so they are declared here and added through the CLI.
+const mcpServers: Record<string, string> = {
+};
+
+/** Parsed JSON output of a read-only command, or `fallback` if it fails. */
+function probeJson<T>(command: string, fallback: T): T {
+  const result = probe(command);
+  if (!result.ok) return fallback;
+  try {
+    return JSON.parse(result.output) as T;
+  } catch {
+    return fallback;
+  }
+}
 
 if (!existsSync(join(dotfiles, 'Brewfile'))) {
   console.error(`Expected the repo at ${dotfiles} — clone it there first.`);
@@ -63,11 +79,68 @@ link(join(dotfiles, '.inputrc'), join(home, '.inputrc'));
 link(join(dotfiles, '.config', 'starship.toml'), join(home, '.config', 'starship.toml'));
 link(join(dotfiles, '.config', 'ghostty', 'config'), join(home, '.config', 'ghostty', 'config'));
 link(join(dotfiles, '.config', 'gh', 'config.yml'), join(home, '.config', 'gh', 'config.yml'));
-link(join(dotfiles, '.claude', 'settings.json'), join(home, '.claude', 'settings.json'));
 
 // ssh wants its directory private before anything is linked into it
 if (!dryRun) mkdirSync(join(home, '.ssh'), { recursive: true, mode: 0o700 });
 link(join(dotfiles, '.ssh', 'config'), join(home, '.ssh', 'config'));
+
+step('Configuring Claude Code');
+// Merged, not linked: Claude Code rewrites settings.json and would replace a symlink
+const claudeSettings = join(dotfiles, '.claude', 'settings.json');
+mergeJson(claudeSettings, join(home, '.claude', 'settings.json'));
+
+if (!probe('command -v claude').ok) {
+  incomplete = true;
+  warn('claude is not on PATH — skipping plugins and MCP servers');
+} else {
+  type MarketplaceSource = { source: 'github'; repo: string } | { source: 'git'; url: string };
+  const settings = JSON.parse(readFileSync(claudeSettings, 'utf8')) as {
+    enabledPlugins?: Record<string, boolean>;
+    extraKnownMarketplaces?: Record<string, { source: MarketplaceSource }>;
+  };
+  const installed = new Set(
+    probeJson<{ id: string; scope: string }[]>('claude plugin list --json', [])
+      .filter((plugin) => plugin.scope === 'user')
+      .map((plugin) => plugin.id),
+  );
+  const marketplaces = new Set(
+    probeJson<{ name: string }[]>('claude plugin marketplace list --json', []).map((m) => m.name),
+  );
+
+  for (const [id, enabled] of Object.entries(settings.enabledPlugins ?? {})) {
+    if (!enabled) continue;
+    if (installed.has(id)) {
+      ok(`plugin ${id} already installed`);
+      continue;
+    }
+    const marketplace = id.slice(id.indexOf('@') + 1);
+    try {
+      if (!marketplaces.has(marketplace)) {
+        const source = settings.extraKnownMarketplaces?.[marketplace]?.source;
+        if (!source) throw new Error(`no extraKnownMarketplaces entry for ${marketplace}`);
+        run(`claude plugin marketplace add ${source.source === 'github' ? source.repo : source.url}`);
+        marketplaces.add(marketplace);
+      }
+      run(`claude plugin install ${id} --scope user`);
+    } catch (error) {
+      incomplete = true;
+      warn(`could not install plugin ${id}: ${(error as Error).message.split('\n')[0]}`);
+    }
+  }
+
+  for (const [name, command] of Object.entries(mcpServers)) {
+    if (probe(`claude mcp get ${name}`).ok) {
+      ok(`MCP server ${name} already added`);
+      continue;
+    }
+    try {
+      run(`claude mcp add ${name} --scope user -- ${command}`);
+    } catch {
+      incomplete = true;
+      warn(`could not add MCP server ${name}`);
+    }
+  }
+}
 
 if (dryRun) {
   console.log('\n🔍 Dry run — nothing was changed. Apply with: pnpm sync');

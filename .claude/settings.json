@@ -1,13 +1,34 @@
 {
-  "model": "opus",
+  "env": {
+    "VERCEL_PLUGIN_TELEMETRY": "off"
+  },
+  "permissions": {
+    "allow": [
+      "mcp__claude-in-chrome"
+    ]
+  },
   "enabledPlugins": {
-    "paper-desktop@paper": true
+    "paper-desktop@paper": true,
+    "vercel-plugin@vercel": true,
+    "convex@claude-plugins-official": true
   },
   "extraKnownMarketplaces": {
     "paper": {
       "source": {
         "source": "git",
         "url": "https://github.com/paper-design/agent-plugins.git"
+      }
+    },
+    "vercel": {
+      "source": {
+        "source": "github",
+        "repo": "vercel/vercel-plugin"
+      }
+    },
+    "claude-plugins-official": {
+      "source": {
+        "source": "github",
+        "repo": "anthropics/claude-plugins-official"
       }
     }
   },
