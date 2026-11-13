@@ -114,6 +114,9 @@ for (const file of readdirSync(homeDir, { recursive: true, withFileTypes: true }
   const path = relative(homeDir, join(file.parentPath, file.name));
   link(join(homeDir, path), join(home, path));
 }
+// The 1Password plugin starts `1password-mcp` from PATH; the app ships it inside its bundle
+const onePasswordMcp = '/Applications/1Password.app/Contents/MacOS/1password-mcp';
+if (existsSync(onePasswordMcp)) link(onePasswordMcp, join(home, '.local', 'bin', '1password-mcp'));
 
 step('Scanning commits in this repo for secrets');
 if (probe(`git -C ${dotfiles} config core.hooksPath`).output.trim() === '.githooks') {

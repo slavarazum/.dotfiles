@@ -27,6 +27,7 @@ export const alwaysOn: Record<string, McpServer> = {
   fallow: stdio(shim('fallow-mcp')),
   'nuxt-docs': http('https://nuxt.com/mcp'),
   'vue-docs': http('https://mcp.vue-mcp.org/mcp'),
+  'better-auth-docs': http('https://mcp.better-auth.com/mcp'),
   motion: http('https://mcp.motion.dev'),
   'threejs-resources': http('https://threejsresources.com/api/mcp'),
 };

@@ -1,6 +1,7 @@
 {
   "env": {
-    "VERCEL_PLUGIN_TELEMETRY": "off"
+    "VERCEL_PLUGIN_TELEMETRY": "off",
+    "ENABLE_CLAUDEAI_MCP_SERVERS": "false"
   },
   "permissions": {
     "allow": [
@@ -8,10 +9,19 @@
     ]
   },
   "enabledPlugins": {
-    "paper-desktop@paper": true,
     "vercel-plugin@vercel": true,
     "convex@claude-plugins-official": true,
-    "android-cli@android-cli-plugin": true
+    "sentry@claude-plugins-official": true,
+    "resend@claude-plugins-official": true,
+    "polar@polar": true,
+    "linear@claude-plugins-official": true,
+    "figma@claude-plugins-official": true,
+    "1password@1password": true,
+    "coderabbit@claude-plugins-official": true,
+    "android-cli@android-cli-plugin": true,
+    "paper-desktop@paper": true,
+    "legal@synced": false,
+    "browser-use@synced": false
   },
   "extraKnownMarketplaces": {
     "paper": {
@@ -36,6 +46,18 @@
       "source": {
         "source": "github",
         "repo": "android/android-cli-plugin"
+      }
+    },
+    "polar": {
+      "source": {
+        "source": "github",
+        "repo": "polarsource/agent-toolkit"
+      }
+    },
+    "1password": {
+      "source": {
+        "source": "github",
+        "repo": "1Password/1password-claude-plugin"
       }
     }
   },

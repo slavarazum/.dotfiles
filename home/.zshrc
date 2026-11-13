@@ -3,8 +3,6 @@ export DOTFILES="$HOME/Development/.dotfiles"
 
 # Homebrew and mise shims come from .zprofile (login shells)
 
-export PATH="$HOME/.local/bin:$PATH"
-
 # Grok CLI (its installer appends a block here; kept tidy by hand). The fpath
 # entry must come before oh-my-zsh, which runs compinit once for everything.
 if [[ -d "$HOME/.grok" ]]; then
