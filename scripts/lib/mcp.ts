@@ -8,21 +8,23 @@ import { home, run } from './utils.ts';
 
 export type McpServer = { type: 'stdio'; command: string; args: string[] } | { type: 'http'; url: string };
 
-export const pnpmHome = process.env.PNPM_HOME ?? join(home, 'Library', 'pnpm');
-const pnpmBin = (name: string) => join(pnpmHome, 'bin', name);
+// npm-based servers are installed by mise (home/.config/mise/config.toml); its shims
+// resolve them for any client, including GUI apps that never read .zshrc
+export const miseShims = join(home, '.local', 'share', 'mise', 'shims');
+const shim = (name: string) => join(miseShims, name);
 const stdio = (command: string, ...args: string[]): McpServer => ({ type: 'stdio', command, args });
 const http = (url: string): McpServer => ({ type: 'http', url });
 
 /** Added for every project. Each one starts its browser only on first use. */
 export const alwaysOn: Record<string, McpServer> = {
   // Chrome, clean profile — Lighthouse, performance traces, network
-  'chrome-devtools': stdio(pnpmBin('chrome-devtools-mcp'), '--isolated', '--no-usage-statistics'),
+  'chrome-devtools': stdio(shim('chrome-devtools-mcp'), '--isolated', '--no-usage-statistics'),
   // Firefox (Mozilla) — trusts the macOS keychain, so portless HTTPS URLs load
-  'firefox-devtools': stdio(pnpmBin('firefox-devtools-mcp'), '--pref', 'security.enterprise_roots.enabled=true'),
+  'firefox-devtools': stdio(shim('firefox-devtools-mcp'), '--pref', 'security.enterprise_roots.enabled=true'),
   // Safari — Apple's own MCP server, built into safaridriver (Safari 27+)
   safari: stdio('/usr/bin/safaridriver', '--mcp'),
 
-  fallow: stdio(pnpmBin('fallow-mcp')),
+  fallow: stdio(shim('fallow-mcp')),
   'nuxt-docs': http('https://nuxt.com/mcp'),
   'vue-docs': http('https://mcp.vue-mcp.org/mcp'),
   motion: http('https://mcp.motion.dev'),
@@ -33,14 +35,14 @@ export const alwaysOn: Record<string, McpServer> = {
 export const onDemand: Record<string, Record<string, McpServer>> = {
   ios: {
     // Simulators: boot, build, install, launch, screenshots, taps (XcodeBuildMCP)
-    xcodebuild: stdio(pnpmBin('xcodebuildmcp'), 'mcp'),
+    xcodebuild: stdio(shim('xcodebuildmcp'), 'mcp'),
     // Apple's bridge to a running Xcode (builds, tests, previews)
     xcode: stdio('xcrun', 'mcpbridge'),
   },
   android: {
     // Chrome inside the emulator, reachable once `adb-link` forwards port 9333
     'chrome-devtools-android': stdio(
-      pnpmBin('chrome-devtools-mcp'),
+      shim('chrome-devtools-mcp'),
       '--wsEndpoint=ws://127.0.0.1:9333/devtools/browser/',
       '--no-usage-statistics',
     ),

@@ -3,29 +3,15 @@
 
 import { existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname, join, relative } from 'node:path';
-import { alwaysOn, onDemand, pnpmHome, putServer, removeServer, storedServers } from './lib/mcp.ts';
+import { alwaysOn, miseShims, onDemand, putServer, removeServer, storedServers } from './lib/mcp.ts';
 import { dryRun, home, link, mergeJson, ok, probe, run, step, warn } from './lib/utils.ts';
 
 // The repo root, wherever it was cloned (bootstrap.sh uses ~/Development/.dotfiles)
 const dotfiles = dirname(import.meta.dirname);
 
-// bootstrap.sh runs this before .zshrc ever has: give pnpm its global directory and
-// put mise's shims (node, pnpm) on PATH so the steps below find what earlier ones installed
-process.env.PNPM_HOME = pnpmHome;
-process.env.PATH = [join(pnpmHome, 'bin'), join(home, '.local', 'share', 'mise', 'shims'), process.env.PATH].join(':');
-
-// Global CLIs, installed with `pnpm add -g`. The MCP servers among them start faster
-// from a global install than from `npx -y …@latest` on every session.
-const pnpmGlobals = [
-  'agent-browser', // scripted browser runs for QA (Chromium)
-  'chrome-devtools-mcp', // Chrome on this Mac and inside the Android emulator
-  '@mozilla/firefox-devtools-mcp', // Firefox
-  'xcodebuildmcp', // iOS simulators (`mcp ios`)
-  'convex',
-  'fallow',
-  'portless',
-  'vercel',
-];
+// bootstrap.sh runs this before .zshrc ever has: put mise's shims (node, pnpm and the
+// CLIs in home/.config/mise/config.toml) on PATH so later steps find what earlier ones installed
+process.env.PATH = [miseShims, process.env.PATH].join(':');
 
 // User-scope servers this repo used to add, removed on the next sync
 const retiredServers = ['playwright-webkit'];
@@ -137,12 +123,13 @@ if (probe(`git -C ${dotfiles} config core.hooksPath`).output.trim() === '.githoo
   ok('gitleaks pre-commit hook enabled (.githooks/pre-commit)');
 }
 
-step('Installing Node and pnpm with mise');
+step('Installing runtimes and CLIs with mise');
+const miseConfig = join(dotfiles, 'home', '.config', 'mise', 'config.toml');
 if (!probe('command -v mise').ok) {
   incomplete = true;
   warn('mise is not on PATH — skipping; it comes from the Brewfile');
 } else if (probe('mise ls --current --missing').output.trim() === '') {
-  ok(`node ${probe('mise exec -- node --version').output.trim()} from ~/.config/mise/config.toml`);
+  ok(`all tools in ${relative(dotfiles, miseConfig)} installed`);
 } else {
   try {
     run('mise install');
@@ -152,20 +139,13 @@ if (!probe('command -v mise').ok) {
   }
 }
 
-step('Installing global pnpm packages');
-const globals = probeJson<{ dependencies?: Record<string, unknown> }[]>('pnpm ls -g --json', []);
-const installedGlobals = new Set(globals.flatMap((entry) => Object.keys(entry.dependencies ?? {})));
-const missingGlobals = pnpmGlobals.filter((name) => !installedGlobals.has(name));
-if (missingGlobals.length === 0) {
-  ok(`all ${pnpmGlobals.length} already installed`);
-} else {
-  try {
-    run(`pnpm add -g ${missingGlobals.join(' ')}`);
-  } catch {
-    incomplete = true;
-    warn(`could not install: ${missingGlobals.join(', ')}`);
-  }
-}
+// CLIs used to be `pnpm add -g` globals; drop a global copy of anything mise now provides
+const miseNpmTools = [...readFileSync(miseConfig, 'utf8').matchAll(/^"npm:([^"]+)"/gm)].map((match) => match[1]);
+const pnpmGlobals = probeJson<{ dependencies?: Record<string, unknown> }[]>('pnpm ls -g --json', []).flatMap(
+  (entry) => Object.keys(entry.dependencies ?? {}),
+);
+const shadowed = pnpmGlobals.filter((name) => miseNpmTools.includes(name));
+if (shadowed.length > 0) run(`pnpm remove -g ${shadowed.join(' ')}`);
 
 step('Configuring Claude Code');
 // Merged, not linked: Claude Code rewrites settings.json and would replace a symlink
