@@ -237,6 +237,33 @@ if (!probe('command -v claude').ok) {
   }
 }
 
+// Read-only: what still needs a one-time sign-in. Not counted as a failure.
+step('Checking sign-ins');
+const signIns: [name: string, signedIn: () => boolean, fix: string][] = [
+  ['GitHub CLI', () => probe('gh auth status').ok, 'gh auth login'],
+  ['Vercel CLI', () => probe('vercel whoami').ok, 'vercel login'],
+  [
+    '1Password CLI',
+    () => probe('op account list --format json').output.includes('"url"'),
+    '1Password ▸ Settings ▸ Developer ▸ Integrate with 1Password CLI',
+  ],
+  ['CodeRabbit CLI', () => /signed in/i.test(probe('coderabbit auth status').output), 'coderabbit auth login'],
+];
+for (const [name, signedIn, fix] of signIns) {
+  if (signedIn()) ok(`${name} signed in`);
+  else warn(`${name} not signed in — ${fix}`);
+}
+if (probe('command -v claude').ok) {
+  // e.g. "plugin:sentry:sentry: https://mcp.sentry.dev/mcp (HTTP) - ! Needs authentication"
+  const pending = probe('claude mcp list')
+    .output.split('\n')
+    .filter((line) => line.includes('Needs authentication'))
+    .map((line) => /^(\S+?): /.exec(line)?.[1]?.split(':').at(-1))
+    .filter(Boolean);
+  if (pending.length === 0) ok('Claude Code MCP servers all signed in');
+  else warn(`Claude Code MCP servers to sign in to — run /mcp in Claude Code: ${pending.join(', ')}`);
+}
+
 if (dryRun) {
   console.log('\n🔍 Dry run — nothing was changed. Apply with: pnpm sync');
 } else {
