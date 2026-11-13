@@ -1,8 +1,8 @@
 #!/usr/bin/env node
 // Main installer — run from the repo root: node scripts/install.ts [--dry-run]
 
-import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
-import { dirname, join } from 'node:path';
+import { existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { dirname, join, relative } from 'node:path';
 import { alwaysOn, onDemand, pnpmHome, putServer, removeServer, storedServers } from './lib/mcp.ts';
 import { dryRun, home, link, mergeJson, ok, probe, run, step, warn } from './lib/utils.ts';
 
@@ -119,22 +119,15 @@ if (existsSync(join(home, '.oh-my-zsh'))) {
 }
 
 step('Linking dotfiles');
-link(join(dotfiles, '.zprofile'), join(home, '.zprofile'));
-link(join(dotfiles, '.zshrc'), join(home, '.zshrc'));
-link(join(dotfiles, '.gitconfig'), join(home, '.gitconfig'));
-link(join(dotfiles, '.inputrc'), join(home, '.inputrc'));
-link(join(dotfiles, '.config', 'starship.toml'), join(home, '.config', 'starship.toml'));
-link(join(dotfiles, '.config', 'ghostty', 'config'), join(home, '.config', 'ghostty', 'config'));
-link(join(dotfiles, '.config', 'gh', 'config.yml'), join(home, '.config', 'gh', 'config.yml'));
-link(join(dotfiles, '.config', 'mise', 'config.toml'), join(home, '.config', 'mise', 'config.toml'));
-link(join(dotfiles, '.claude', 'CLAUDE.md'), join(home, '.claude', 'CLAUDE.md'));
-
-// ssh wants its directories private before anything is linked into them
-if (!dryRun) {
-  mkdirSync(join(home, '.ssh', 'config.d'), { recursive: true, mode: 0o700 });
-  mkdirSync(join(home, '.ssh', 'sockets'), { recursive: true, mode: 0o700 });
+// Every file under home/ is symlinked to the same path in $HOME — add a dotfile by adding it there
+// ssh refuses to use a config inside a directory others can read
+if (!dryRun) for (const dir of ['.ssh', '.ssh/config.d', '.ssh/sockets']) mkdirSync(join(home, dir), { recursive: true, mode: 0o700 });
+const homeDir = join(dotfiles, 'home');
+for (const file of readdirSync(homeDir, { recursive: true, withFileTypes: true })) {
+  if (!file.isFile() || file.name === '.DS_Store') continue;
+  const path = relative(homeDir, join(file.parentPath, file.name));
+  link(join(homeDir, path), join(home, path));
 }
-link(join(dotfiles, '.ssh', 'config'), join(home, '.ssh', 'config'));
 
 step('Scanning commits in this repo for secrets');
 if (probe(`git -C ${dotfiles} config core.hooksPath`).output.trim() === '.githooks') {
@@ -176,7 +169,7 @@ if (missingGlobals.length === 0) {
 
 step('Configuring Claude Code');
 // Merged, not linked: Claude Code rewrites settings.json and would replace a symlink
-const claudeSettings = join(dotfiles, '.claude', 'settings.json');
+const claudeSettings = join(dotfiles, 'claude', 'settings.json');
 mergeJson(claudeSettings, join(home, '.claude', 'settings.json'));
 
 if (!probe('command -v claude').ok) {

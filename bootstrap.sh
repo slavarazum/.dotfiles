@@ -50,5 +50,5 @@ else
 fi
 
 cd "$DOTFILES"
-# node@lts matches ~/.config/mise/config.toml, which install.ts links
+# node@lts matches home/.config/mise/config.toml, which install.ts links
 exec mise exec node@lts -- node scripts/install.ts

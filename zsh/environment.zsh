@@ -3,7 +3,7 @@ alias dotfiles="code $DOTFILES"
 # ZSH
 alias zshconfig="code ~/.zshrc"
 alias ohmyzsh="code ~/.oh-my-zsh"
-alias zshcustom="code $DOTFILES/oh-my-zsh-custom"
+alias zshcustom="code $DOTFILES/zsh"
 alias reload="source ~/.zshrc"
 
 # Git

@@ -19,7 +19,7 @@ export ZSH="$HOME/.oh-my-zsh"
 # Prompt is rendered by starship (see below), so no oh-my-zsh theme
 ZSH_THEME=""
 
-ZSH_CUSTOM="$DOTFILES/oh-my-zsh-custom"
+ZSH_CUSTOM="$DOTFILES/zsh"
 
 plugins=(git)
 
