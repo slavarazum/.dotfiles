@@ -13,7 +13,7 @@ curl -fsSL https://raw.githubusercontent.com/slavarazum/.dotfiles/main/bootstrap
 
 That's it. [`bootstrap.sh`](bootstrap.sh) is shell only because a fresh Mac has no Node yet — it installs Xcode Command Line Tools, Homebrew, and Node, clones this repo to `~/Development/.dotfiles`, then hands off to [`scripts/install.ts`](scripts/install.ts), which does the real work:
 
-1. installs everything in the [`Brewfile`](Brewfile) (existing apps are adopted, not reinstalled)
+1. trusts the third-party casks it needs (Google's `android/tap/android-cli`), then installs everything in the [`Brewfile`](Brewfile) (existing apps are adopted, not reinstalled)
 2. installs oh-my-zsh (without touching the shell or `.zshrc`)
 3. symlinks `.zshrc`, `.gitconfig`, `.inputrc`, and `starship.toml` into `$HOME`
    — anything already there is backed up to `~/.dotfiles-backup/<timestamp>/`
@@ -21,6 +21,9 @@ That's it. [`bootstrap.sh`](bootstrap.sh) is shell only because a fresh Mac has 
    installs the plugins it enables, and adds the MCP servers listed in `install.ts`
 
 If the Xcode CLT dialog appears, finish it and re-run the same command.
+
+One manual step on a fresh Mac: open Android Studio once and finish its setup wizard. It installs the
+Android SDK, the emulator and a virtual device; `pnpm sync` warns until it's done.
 
 Claude's settings are merged, not linked, because Claude Code rewrites the file on every settings change
 and replaces a symlink with a plain file. The merge only adds what's missing — a setting you changed
@@ -89,6 +92,7 @@ constructor parameter properties) and local imports need the `.ts` extension.
 | `.config/starship.toml` | Prompt with dirty/clean branch styling |
 | `.config/ghostty/config` | Ghostty terminal (Nerd Font + room for more) |
 | `.config/gh/config.yml` | GitHub CLI preferences and aliases |
+| `oh-my-zsh-custom/android.zsh` | Android SDK on `PATH`, `emu` and `adb-link` |
 | `.claude/settings.json` | Claude Code preferences and plugins — merged into `~/.claude`, not linked |
 | `.ssh/config` | 1Password SSH agent + YubiKey mode switcher |
 | `.inputrc` | Readline config for bash and other GNU-readline tools |
@@ -101,6 +105,20 @@ constructor parameter properties) and local imports need the `.ts` extension.
 - `nmr` — find and interactively delete `node_modules` directories
 - `z <dir>` — jump to frecent directories (zoxide), `Ctrl+R` — fuzzy history (fzf)
 - `p` = pnpm, `g` = git, `la` = eza long listing, `ncu` — interactive dependency updates
+
+## Testing in the Android emulator with Claude Code
+
+Claude drives the emulator through Google's `android-cli` plugin (screenshots, taps, typing, layout) and
+inspects the page in the emulator's Chrome through the `chrome-devtools-android` MCP server.
+
+```sh
+emu                  # start the first virtual device in its own window (or: emu <avd>)
+pnpm dev --host      # in the project
+adb-link             # emulator localhost:5173 → this Mac, DevTools on :9333 (adb-link 3000 for another port)
+```
+
+Then ask Claude, e.g. "open http://localhost:5173 in Chrome on the emulator and check the layout".
+Run `adb-link` again after restarting the emulator — the port mappings don't survive a restart.
 
 ## Updating
 

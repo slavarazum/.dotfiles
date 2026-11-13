@@ -10,7 +10,8 @@
   "enabledPlugins": {
     "paper-desktop@paper": true,
     "vercel-plugin@vercel": true,
-    "convex@claude-plugins-official": true
+    "convex@claude-plugins-official": true,
+    "android-cli@android-cli-plugin": true
   },
   "extraKnownMarketplaces": {
     "paper": {
@@ -29,6 +30,12 @@
       "source": {
         "source": "github",
         "repo": "anthropics/claude-plugins-official"
+      }
+    },
+    "android-cli-plugin": {
+      "source": {
+        "source": "github",
+        "repo": "android/android-cli-plugin"
       }
     }
   },

@@ -7,9 +7,16 @@ import { dryRun, home, link, mergeJson, ok, probe, run, step, warn } from './lib
 
 const dotfiles = join(home, 'Development', '.dotfiles');
 
+// Casks from third-party taps that Homebrew refuses to load until trusted.
+// Each one is also listed in the Brewfile.
+const trustedCasks = ['android/tap/android-cli'];
+
 // User-scope Claude Code MCP servers. Claude keeps them in ~/.claude.json next to
 // its own state, so they are declared here and added through the CLI.
 const mcpServers: Record<string, string> = {
+  // Chrome inside the Android emulator, reachable once `adb-link` forwards port 9333
+  'chrome-devtools-android':
+    'npx -y chrome-devtools-mcp@latest --wsEndpoint=ws://127.0.0.1:9333/devtools/browser/ --no-usage-statistics',
 };
 
 /** Parsed JSON output of a read-only command, or `fallback` if it fails. */
@@ -40,6 +47,23 @@ if (existsSync(join(home, '.hushlogin'))) {
   ok('~/.hushlogin');
 }
 
+step('Trusting third-party Homebrew casks');
+const taps = probe('brew tap').output.split('\n');
+for (const cask of trustedCasks) {
+  const tap = cask.split('/').slice(0, 2).join('/');
+  if (taps.includes(tap) && probe(`brew info --cask ${cask}`).ok) {
+    ok(`${cask} already trusted`);
+    continue;
+  }
+  try {
+    run(`brew tap ${tap}`);
+    run(`brew trust --cask ${cask}`);
+  } catch {
+    incomplete = true;
+    warn(`could not trust ${cask} — brew bundle will fail on it`);
+  }
+}
+
 step('Installing Homebrew packages');
 const brewfile = join(dotfiles, 'Brewfile');
 const check = probe(`brew bundle check --verbose --file ${brewfile}`);
@@ -61,6 +85,15 @@ if (check.ok) {
     incomplete = true;
     warn('some Brewfile packages failed — continuing; re-run `pnpm sync` to retry');
   }
+}
+
+step('Checking the Android SDK');
+const androidSdk = join(home, 'Library', 'Android', 'sdk');
+if (existsSync(join(androidSdk, 'platform-tools', 'adb')) && existsSync(join(androidSdk, 'emulator', 'emulator'))) {
+  ok(`${androidSdk} has adb and the emulator`);
+} else {
+  warn('no Android SDK yet — open Android Studio once and finish its setup wizard');
+  console.log('    it installs the SDK, the emulator and a virtual device into ~/Library/Android/sdk');
 }
 
 step('Installing oh-my-zsh');

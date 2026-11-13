@@ -35,6 +35,11 @@ cask 'ghostty'
 cask 'ngrok'
 cask 'visual-studio-code'
 
+# Android — emulator testing; Claude Code drives it through the android-cli plugin
+tap 'android/tap'
+cask 'android-studio'           # SDK, emulator, Device Manager (SDK comes from its first-run wizard)
+cask 'android/tap/android-cli'  # Google's agent CLI; untrusted tap, so install.ts trusts it first
+
 # Apps
 cask '1password'
 cask 'claude'
