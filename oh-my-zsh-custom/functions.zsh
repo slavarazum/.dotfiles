@@ -109,7 +109,10 @@ function gz() {
 	printf "gzip: %d bytes (%2.2f%%)\n" "$gzipsize" "$ratio";
 }
 
-# Run `dig` and display the most useful info
+# Show a domain's main DNS records (`dig any` is refused by most resolvers — RFC 8482)
 function digga() {
-	dig +nocmd "$1" any +multiline +noall +answer;
+	local type
+	for type in A AAAA CNAME MX NS TXT; do
+		dig +noall +answer "$1" "$type"
+	done
 }

@@ -3,57 +3,32 @@
 
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
+import { alwaysOn, onDemand, pnpmHome, putServer, removeServer, storedServers } from './lib/mcp.ts';
 import { dryRun, home, link, mergeJson, ok, probe, run, step, warn } from './lib/utils.ts';
 
 // The repo root, wherever it was cloned (bootstrap.sh uses ~/Development/.dotfiles)
 const dotfiles = dirname(import.meta.dirname);
-const pnpmBin = join(home, 'Library', 'pnpm', 'bin');
 
-// Global CLIs, installed with `pnpm add -g`. Several of them are MCP servers below:
-// a global install starts faster than `npx -y …@latest` on every session.
+// bootstrap.sh runs this before .zshrc ever has: give pnpm its global directory and
+// put mise's shims (node, pnpm) on PATH so the steps below find what earlier ones installed
+process.env.PNPM_HOME = pnpmHome;
+process.env.PATH = [join(pnpmHome, 'bin'), join(home, '.local', 'share', 'mise', 'shims'), process.env.PATH].join(':');
+
+// Global CLIs, installed with `pnpm add -g`. The MCP servers among them start faster
+// from a global install than from `npx -y …@latest` on every session.
 const pnpmGlobals = [
   'agent-browser', // scripted browser runs for QA (Chromium)
-  'chrome-devtools-mcp', // desktop Chrome + Chrome in the Android emulator
+  'chrome-devtools-mcp', // Chrome on this Mac and inside the Android emulator
   '@mozilla/firefox-devtools-mcp', // Firefox
-  '@playwright/mcp', // WebKit, the engine behind Safari
-  'xcodebuildmcp', // iOS simulators: build, run, screenshots, taps
+  'xcodebuildmcp', // iOS simulators (`mcp ios`)
   'convex',
   'fallow',
   'portless',
   'vercel',
 ];
 
-type McpServer = { type: 'stdio'; command: string; args?: string[] } | { type: 'http'; url: string };
-
-// User-scope Claude Code MCP servers. Claude keeps them in ~/.claude.json next to
-// its own state, so they are declared here and written through the CLI. A server
-// whose config differs from this is replaced; servers not listed are left alone.
-const stdio = (command: string, ...args: string[]): McpServer => ({ type: 'stdio', command, args });
-const http = (url: string): McpServer => ({ type: 'http', url });
-const mcpServers: Record<string, McpServer> = {
-  // Browsers
-  'chrome-devtools': stdio(join(pnpmBin, 'chrome-devtools-mcp'), '--isolated', '--no-usage-statistics'),
-  'firefox-devtools': stdio(join(pnpmBin, 'firefox-devtools-mcp')),
-  'playwright-webkit': stdio(join(pnpmBin, 'playwright-mcp'), '--browser', 'webkit', '--isolated'),
-
-  // Devices — Chrome inside the Android emulator, reachable once `adb-link` forwards port 9333
-  'chrome-devtools-android': stdio(
-    join(pnpmBin, 'chrome-devtools-mcp'),
-    '--wsEndpoint=ws://127.0.0.1:9333/devtools/browser/',
-    '--no-usage-statistics',
-  ),
-  // iOS simulators (boot, build, install, screenshots, UI automation)
-  xcodebuild: stdio(join(pnpmBin, 'xcodebuildmcp'), 'mcp'),
-  // Apple's own Xcode MCP bridge — needs Xcode running with a project open
-  xcode: stdio('xcrun', 'mcpbridge'),
-
-  // Code analysis and docs
-  fallow: stdio(join(pnpmBin, 'fallow-mcp')),
-  'nuxt-docs': http('https://nuxt.com/mcp'),
-  'vue-docs': http('https://mcp.vue-mcp.org/mcp'),
-  motion: http('https://mcp.motion.dev'),
-  'threejs-resources': http('https://threejsresources.com/api/mcp'),
-};
+// User-scope servers this repo used to add, removed on the next sync
+const retiredServers = ['playwright-webkit'];
 
 /** Parsed JSON output of a read-only command, or `fallback` if it fails. */
 function probeJson<T>(command: string, fallback: T): T {
@@ -66,7 +41,6 @@ function probeJson<T>(command: string, fallback: T): T {
   }
 }
 
-const shellQuote = (value: string) => `'${value.replaceAll("'", `'\\''`)}'`;
 
 if (!existsSync(join(dotfiles, 'Brewfile'))) {
   console.error(`Expected the repo at ${dotfiles} — run this from a clone of the dotfiles repo.`);
@@ -145,6 +119,7 @@ if (existsSync(join(home, '.oh-my-zsh'))) {
 }
 
 step('Linking dotfiles');
+link(join(dotfiles, '.zprofile'), join(home, '.zprofile'));
 link(join(dotfiles, '.zshrc'), join(home, '.zshrc'));
 link(join(dotfiles, '.gitconfig'), join(home, '.gitconfig'));
 link(join(dotfiles, '.inputrc'), join(home, '.inputrc'));
@@ -169,7 +144,7 @@ if (probe(`git -C ${dotfiles} config core.hooksPath`).output.trim() === '.githoo
   ok('gitleaks pre-commit hook enabled (.githooks/pre-commit)');
 }
 
-step('Installing Node with mise');
+step('Installing Node and pnpm with mise');
 if (!probe('command -v mise').ok) {
   incomplete = true;
   warn('mise is not on PATH — skipping; it comes from the Brewfile');
@@ -196,33 +171,6 @@ if (missingGlobals.length === 0) {
   } catch {
     incomplete = true;
     warn(`could not install: ${missingGlobals.join(', ')}`);
-  }
-}
-
-step('Installing Playwright WebKit (Safari engine) for the playwright-webkit MCP server');
-// Uses the playwright copy inside @playwright/mcp, so the browser build always matches it
-const playwrightMcpPath = globals
-  .map((entry) => (entry.dependencies?.['@playwright/mcp'] as { path?: string } | undefined)?.path)
-  .find(Boolean);
-const playwrightPackage = playwrightMcpPath
-  ? probe(
-      `node -p "require.resolve('playwright/package.json', { paths: [require('node:fs').realpathSync('${playwrightMcpPath}')] })"`,
-    )
-  : { ok: false, output: '' };
-if (!playwrightPackage.ok) {
-  warn('@playwright/mcp is not installed yet — re-run after the pnpm step succeeds');
-} else {
-  const playwrightCli = `node ${join(dirname(playwrightPackage.output.trim()), 'cli.js')}`;
-  const location = /Install location:\s+(\S+webkit-\d+)/.exec(probe(`${playwrightCli} install --dry-run webkit`).output)?.[1];
-  if (location && existsSync(location)) {
-    ok(`WebKit already installed (${location})`);
-  } else {
-    try {
-      run(`${playwrightCli} install webkit`);
-    } catch {
-      incomplete = true;
-      warn('could not install Playwright WebKit');
-    }
   }
 }
 
@@ -270,33 +218,22 @@ if (!probe('command -v claude').ok) {
     }
   }
 
-  // User-scope servers as Claude stored them, to compare with the declarations
-  const claudeJson = join(home, '.claude.json');
-  const current: Record<string, Partial<McpServer & { args: string[]; command: string; url: string }>> =
-    existsSync(claudeJson) ? (JSON.parse(readFileSync(claudeJson, 'utf8')).mcpServers ?? {}) : {};
-  const sameServer = (name: string, wanted: McpServer) => {
-    const have = current[name];
-    if (!have) return false;
-    if (wanted.type === 'http') return have.type === 'http' && have.url === wanted.url;
-    return (
-      (have.type ?? 'stdio') === 'stdio' &&
-      have.command === wanted.command &&
-      JSON.stringify(have.args ?? []) === JSON.stringify(wanted.args ?? [])
-    );
-  };
-
-  for (const [name, server] of Object.entries(mcpServers)) {
-    if (sameServer(name, server)) {
-      ok(`MCP server ${name} already added`);
-      continue;
-    }
+  const stored = storedServers('user');
+  for (const [name, server] of Object.entries(alwaysOn)) {
     try {
-      if (current[name]) run(`claude mcp remove ${name} --scope user`, { silent: true });
-      run(`claude mcp add-json ${name} ${shellQuote(JSON.stringify(server))} --scope user`);
+      if (putServer(name, server, 'user', stored)) ok(`MCP server ${name} added`);
+      else ok(`MCP server ${name} already added`);
     } catch {
       incomplete = true;
       warn(`could not add MCP server ${name}`);
     }
+  }
+  // Device servers are per project (`mcp ios`, `mcp android`), not on for every session
+  const perProject = Object.values(onDemand).flatMap((group) => Object.keys(group));
+  for (const name of [...retiredServers, ...perProject]) {
+    if (!(name in stored)) continue;
+    removeServer(name, 'user');
+    ok(`MCP server ${name} removed from user scope`);
   }
 }
 

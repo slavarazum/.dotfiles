@@ -23,7 +23,7 @@ jobs:
           persist-credentials: false
 
       - name: Install tools
-        run: brew install actionlint gitleaks mise pnpm shellcheck zizmor
+        run: brew install actionlint gitleaks mise shellcheck zizmor
 
       - name: Scan for secrets
         run: gitleaks git --redact --no-banner
@@ -31,7 +31,7 @@ jobs:
       - name: Lint shell scripts
         run: |
           shellcheck bootstrap.sh .githooks/pre-commit
-          for file in .zshrc oh-my-zsh-custom/*.zsh; do zsh -n "$file"; done
+          for file in .zprofile .zshrc oh-my-zsh-custom/*.zsh; do zsh -n "$file"; done
 
       - name: Lint workflows
         run: |
@@ -40,8 +40,8 @@ jobs:
 
       - name: Typecheck the installer
         run: |
-          pnpm install --frozen-lockfile
-          mise exec node@lts -- pnpm typecheck
+          mise exec node@lts pnpm@latest -- pnpm install --frozen-lockfile
+          mise exec node@lts pnpm@latest -- pnpm typecheck
 
       - name: Installer dry run
         run: mise exec node@lts -- node scripts/install.ts --dry-run

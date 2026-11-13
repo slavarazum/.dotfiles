@@ -1,8 +1,7 @@
 # Path to the dotfiles repo
 export DOTFILES="$HOME/Development/.dotfiles"
 
-# Prefer Homebrew binaries over system ones
-eval "$(/opt/homebrew/bin/brew shellenv)"
+# Homebrew and mise shims come from .zprofile (login shells)
 
 export PATH="$HOME/.local/bin:$PATH"
 
@@ -28,7 +27,7 @@ source $ZSH/oh-my-zsh.sh
 
 # --- Node / pnpm -------------------------------------------------------------
 
-# Node versions come from mise (~/.config/mise/config.toml, or a project's
+# node and pnpm come from mise (~/.config/mise/config.toml, or a project's
 # .nvmrc / .node-version / mise.toml)
 command -v mise > /dev/null && eval "$(mise activate zsh)"
 

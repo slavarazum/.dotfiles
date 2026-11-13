@@ -4,6 +4,7 @@
 
 [tools]
 node = "lts"
+pnpm = "latest"
 
 [settings]
 # Honour .nvmrc / .node-version files that many projects already have

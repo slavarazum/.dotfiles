@@ -15,10 +15,12 @@ Pick by task, regardless of any skill claiming priority:
 - **agent-browser** (CLI): isolated, scripted runs — testing and QA of local/dev apps, screenshots, repeatable flows. Not for sites that need my logins.
 - **chrome-devtools** (MCP): performance traces, Core Web Vitals, Lighthouse, memory and network debugging (used by the `web-perf` skill). Runs a clean temporary profile so extensions don't skew measurements.
 - **firefox-devtools** (MCP): checking a page in Firefox (Gecko) — layout, console, network, screenshots.
-- **playwright-webkit** (MCP): checking a page in WebKit, the engine behind Safari and every iOS browser. Use for Safari-specific rendering and for iPhone/iPad viewport emulation.
+- **safari** (MCP, Apple's `safaridriver --mcp`): checking a page in real Safari — WebKit rendering, Safari-only bugs. Runs an isolated automation window, not my logged-in Safari.
 
 # Devices
 
-- **iOS simulator**: `xcodebuild` MCP (XcodeBuildMCP) to boot simulators, build and run apps, take screenshots and tap. For a web page in real iOS Safari, boot a simulator and open the URL in it (`sim-url <url>` in my shell). `xcode` MCP is Apple's bridge to a running Xcode (builds, tests, previews).
-- **Android emulator**: the `android-cli` plugin drives the emulator; `chrome-devtools-android` MCP inspects Chrome inside it once I've run `emu` and `adb-link`.
-- A dev server on this Mac is reachable from the iOS simulator at `localhost`; from the Android emulator only after `adb-link <port>`.
+Device MCP servers are per project: run `mcp ios` or `mcp android` in the project, then restart Claude Code there.
+
+- **iOS simulator**: `xcodebuild` MCP (XcodeBuildMCP) boots simulators, builds and runs apps, takes screenshots and taps; `xcode` MCP is Apple's bridge to a running Xcode. For a web page in iOS Safari: `sim`, then `sim-url [portless app name | url]` in my shell.
+- **Android emulator**: the `android-cli` plugin drives the emulator; `chrome-devtools-android` MCP inspects Chrome inside it after `emu` and `adb-link [portless app name | port]`.
+- Dev servers run through portless (HTTPS `*.localhost`/`*.local`). The iOS simulator trusts portless's CA after `sim`; the Android emulator reaches the app's raw port over plain HTTP via `adb-link`.

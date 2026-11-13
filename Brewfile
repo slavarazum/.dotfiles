@@ -6,8 +6,7 @@ brew 'git'
 brew 'git-lfs'
 brew 'gh'
 brew 'git-delta'  # syntax-highlighted git diffs (core.pager in .gitconfig)
-brew 'mise'       # Node and other runtimes (~/.config/mise/config.toml)
-brew 'pnpm'
+brew 'mise'       # Node and pnpm (~/.config/mise/config.toml)
 brew 'openssh'    # FIDO keys (YubiKey) — macOS's own ssh can't use them
 
 # Shell
@@ -21,12 +20,11 @@ brew 'bat'      # cat with syntax highlighting
 brew 'eza'      # modern ls
 brew 'fd'       # modern find
 brew 'fzf'      # fuzzy finder
-brew 'htop'     # process viewer
+brew 'btop'     # process and resource monitor
+brew 'dust'     # disk usage tree
 brew 'jq'       # JSON processor
-brew 'ncdu'     # interactive disk usage
 brew 'oha'      # HTTP load testing
 brew 'ripgrep'  # modern grep
-brew 'tree'     # directory trees
 brew 'xh'       # friendly HTTP client (httpie-compatible)
 brew 'zoxide'   # smarter cd
 
@@ -50,21 +48,17 @@ cask 'ghostty'
 cask 'ngrok'
 cask 'visual-studio-code'
 
-# iOS — simulators; Claude Code drives them through the xcodebuild and xcode MCP servers
+# iOS — simulators; Claude Code drives them through the xcodebuild and xcode MCP servers (`mcp ios`)
 brew 'xcodes'  # install and switch Xcode versions: xcodes install --latest --select
-brew 'aria2'   # lets xcodes download Xcode much faster
-brew 'mas'     # Mac App Store CLI
 
-# Android — emulator testing; Claude Code drives it through the android-cli plugin
+# Android — emulator testing; Claude Code drives it through the android-cli plugin (+ `mcp android`)
 tap 'android/tap'
 cask 'android-studio'                          # SDK, emulator, Device Manager (SDK comes from its first-run wizard)
 cask 'android/tap/android-cli', trusted: true  # Google's agent CLI; third-party tap, so trusted explicitly
 
-# Browsers — each one has an MCP server (see install.ts); Safari ships with macOS
+# Browsers — each one has an MCP server (scripts/lib/mcp.ts); Safari ships with macOS
 cask 'google-chrome'
 cask 'firefox'
-cask 'firefox@developer-edition'
-cask 'safari-technology-preview'
 
 # Apps
 cask '1password'
