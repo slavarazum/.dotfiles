@@ -42,8 +42,9 @@ jobs:
           zizmor .github/workflows
           jq empty .claude-plugin/marketplace.json plugins/*/.mcp.json plugins/*/.claude-plugin/plugin.json claude/*.json
 
+      # The runner image ships its own ~/.gitconfig, which a real new Mac doesn't have
       - name: Bootstrap dry run
-        run: mise bootstrap --dry-run
+        run: mise bootstrap --dry-run --force-dotfiles
 
       # A clean runner is the closest thing to a new Mac: link the dotfiles and install the tools for real
       - name: Apply dotfiles and tools
