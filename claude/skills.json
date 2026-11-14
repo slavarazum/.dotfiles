@@ -15,6 +15,20 @@
     "zed"
   ],
   "sources": {
+    "GoogleChrome/modern-web-guidance": [
+      "modern-web-guidance"
+    ],
+    "Leonxlnx/taste-skill": [
+      "brandkit",
+      "design-taste-frontend",
+      "full-output-enforcement",
+      "high-end-visual-design",
+      "imagegen-frontend-mobile",
+      "imagegen-frontend-web",
+      "industrial-brutalist-ui",
+      "minimalist-ui",
+      "redesign-existing-projects"
+    ],
     "addyosmani/web-quality-skills": [
       "core-web-vitals",
       "web-quality-audit"
@@ -124,9 +138,6 @@
       "fallow",
       "fallow-setup"
     ],
-    "GoogleChrome/modern-web-guidance": [
-      "modern-web-guidance"
-    ],
     "jakubkrehel/skills": [
       "better-accessibility",
       "better-colors",
@@ -144,17 +155,6 @@
     ],
     "kucherenko/jscpd": [
       "dry-refactoring"
-    ],
-    "Leonxlnx/taste-skill": [
-      "brandkit",
-      "design-taste-frontend",
-      "full-output-enforcement",
-      "high-end-visual-design",
-      "imagegen-frontend-mobile",
-      "imagegen-frontend-web",
-      "industrial-brutalist-ui",
-      "minimalist-ui",
-      "redesign-existing-projects"
     ],
     "mattpocock/skills": [
       "codebase-design",

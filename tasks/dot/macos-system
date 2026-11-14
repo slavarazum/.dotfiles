@@ -1,0 +1,10 @@
+#!/bin/sh
+#MISE description="One-time system settings that need sudo: Safari WebDriver, power"
+set -eu
+# Safari ▸ Develop ▸ Allow Remote Automation — lets safaridriver drive Safari (the `safari` MCP server)
+sudo safaridriver --enable
+sudo pmset -a lidwake 1
+sudo pmset -a displaysleep 15
+sudo pmset -c sleep 0
+sudo pmset -b sleep 5
+echo "One manual step: Safari ▸ Settings ▸ Advanced ▸ Show features for web developers"

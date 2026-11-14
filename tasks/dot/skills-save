@@ -1,0 +1,14 @@
+#!/bin/sh
+#MISE description="Record the skills installed on this Mac in claude/skills.json (run after `skills add` or `skills remove`)"
+set -eu
+
+manifest="${MISE_CONFIG_DIR:-$HOME/.config/mise}/claude/skills.json"
+lock="$HOME/.agents/.skill-lock.json"
+
+jq --slurpfile old "$manifest" '{
+  agents: $old[0].agents,
+  sources: (.skills | to_entries | group_by(.value.source)
+    | map({ key: .[0].value.source, value: (map(.key) | sort) }) | from_entries)
+}' "$lock" > "$manifest.tmp"
+mv "$manifest.tmp" "$manifest"
+echo "✓ $(jq '[.sources[]] | add | length' "$manifest") skills from $(jq '.sources | length' "$manifest") sources → claude/skills.json"

@@ -3,11 +3,6 @@
     "VERCEL_PLUGIN_TELEMETRY": "off",
     "ENABLE_CLAUDEAI_MCP_SERVERS": "false"
   },
-  "permissions": {
-    "allow": [
-      "mcp__claude-in-chrome"
-    ]
-  },
   "enabledPlugins": {
     "vercel-plugin@vercel": true,
     "convex@claude-plugins-official": true,
@@ -60,24 +55,5 @@
         "repo": "1Password/1password-claude-plugin"
       }
     }
-  },
-  "effortLevel": "xhigh",
-  "modelSettings": {
-    "claude-fable-5-1": {
-      "effortLevel": "xhigh"
-    },
-    "claude-opus-5-5": {
-      "effortLevel": "high"
-    }
-  },
-  "voice": {
-    "enabled": true,
-    "mode": "hold"
-  },
-  "skipWorkflowUsageWarning": true,
-  "theme": "auto",
-  "switchModelsOnFlag": false,
-  "remoteControlAtStartup": false,
-  "agentPushNotifEnabled": true,
-  "voiceEnabled": true
+  }
 }

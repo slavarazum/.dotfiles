@@ -1,0 +1,77 @@
+# This Mac, declared. mise's global config: ~/.config/mise is a symlink to this repo.
+#
+#   mise bootstrap            apply everything (safe to re-run; --dry-run previews)
+#   mise bootstrap status     what differs from this file
+#   mise up                   update node, pnpm and the CLIs below
+#
+# Docs: https://mise.jdx.dev/bootstrap.html · https://mise.jdx.dev/dotfiles.html
+
+# --- Runtimes and global CLIs -------------------------------------------------
+# A project's own mise.toml, .nvmrc or .node-version overrides these inside it.
+
+[tools]
+node = "lts"
+pnpm = "latest"
+
+# CLIs from npm, installed with pnpm (see [settings])
+"npm:vercel" = "latest"          # deploys, env vars (`vercel env pull`), logs
+"npm:portless" = "latest"        # named HTTPS dev URLs: https://<app>.localhost
+"npm:agent-browser" = "latest"   # scripted browser runs for QA
+"npm:fallow" = "latest"          # codebase analysis (also an MCP server)
+"npm:skills" = "latest"          # agent skills manager (claude/skills.json)
+
+# MCP servers started by the Claude Code plugins in plugins/
+"npm:chrome-devtools-mcp" = "latest"
+"npm:@mozilla/firefox-devtools-mcp" = "latest"
+"npm:xcodebuildmcp" = "latest"
+
+[settings]
+npm.package_manager = "pnpm"                     # pnpm for packages and global CLIs
+idiomatic_version_file_enable_tools = ["node"]   # honour .nvmrc / .node-version
+
+# --- Apps and native CLIs -----------------------------------------------------
+# Homebrew stays the package manager; the Brewfile is the list.
+
+[bootstrap.hooks]
+# Installs what's missing; upgrades stay with `brew upgrade`. A failed package
+# doesn't stop the rest of the bootstrap.
+pre-repos = "/opt/homebrew/bin/brew bundle --no-upgrade --file ~/.config/mise/Brewfile || echo '! some Brewfile packages failed — fix and re-run: mise bootstrap'"
+# ssh refuses a config inside a directory others can read
+pre-dotfiles = "install -d -m 700 ~/.ssh ~/.ssh/config.d ~/.ssh/sockets"
+
+# --- Dotfiles -----------------------------------------------------------------
+
+[bootstrap.repos]
+"~/.oh-my-zsh" = { url = "https://github.com/ohmyzsh/ohmyzsh.git", depth = 1 }
+
+[dotfiles]
+# home/ mirrors $HOME. Folders are linked file by file, so a new file inside one is
+# picked up by itself; a new top-level dotfile needs a line here. (Targeting "~" as a
+# whole works too, but makes mise scan the entire home directory: minutes, not seconds.)
+"~/.config" = { source = "home/.config", mode = "symlink-each", exclude = [".DS_Store"] }
+"~/.claude" = { source = "home/.claude", mode = "symlink-each", exclude = [".DS_Store"] }
+"~/.ssh" = { source = "home/.ssh", mode = "symlink-each", exclude = [".DS_Store"] }
+"~/.zprofile" = { source = "home/.zprofile", mode = "symlink" }
+"~/.zshrc" = { source = "home/.zshrc", mode = "symlink" }
+"~/.gitconfig" = { source = "home/.gitconfig", mode = "symlink" }
+"~/.hushlogin" = { source = "home/.hushlogin", mode = "symlink" }
+
+# Claude Code rewrites its settings file, so keys are merged into it instead:
+# settings.json is enforced (the repo wins), defaults.json only fills what's missing
+"~/.claude/settings.json/enforced" = { source = "claude/settings.json", merge = true }
+"~/.claude/settings.json/defaults" = { source = "claude/defaults.json", merge = "missing" }
+
+# --- Last step of every bootstrap ---------------------------------------------
+# More tasks live in tasks/: dot:skills, dot:skills-save, dot:doctor, dot:macos-system
+
+[tasks.bootstrap]
+description = "Finish a bootstrap: skills, repo hooks, then what still needs signing in"
+run = [
+  # The 1Password plugin starts `1password-mcp` from PATH; the app ships it inside its bundle
+  "[ -x /Applications/1Password.app/Contents/MacOS/1password-mcp ] && install -d ~/.local/bin && ln -sfn /Applications/1Password.app/Contents/MacOS/1password-mcp ~/.local/bin/1password-mcp || true",
+  "chflags nohidden ~/Library",
+  # gitleaks pre-commit hook for this repo (it's public)
+  "git -C ~/.config/mise config core.hooksPath .githooks",
+  "mise run dot:skills",
+  "mise run dot:doctor",
+]

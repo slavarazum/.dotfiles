@@ -1,0 +1,31 @@
+#!/bin/sh
+#MISE description="Install the skills in claude/skills.json that this Mac lacks (--prune also removes the ones not listed)"
+# The skills CLI keeps its own lock (~/.agents/.skill-lock.json) with hashes and
+# timestamps; claude/skills.json is the short, reviewable list of what to have.
+set -eu
+
+manifest="${MISE_CONFIG_DIR:-$HOME/.config/mise}/claude/skills.json"
+lock="$HOME/.agents/.skill-lock.json"
+have='[]'
+[ -f "$lock" ] && have=$(jq -c '.skills // {} | keys' "$lock")
+agents=$(jq -r '.agents | join(" ")' "$manifest")
+
+# One `skills add` per source repo, only for the names that are missing
+jq -r --argjson have "$have" \
+  '.sources | to_entries[] | .key as $source | (.value - $have) | select(length > 0) | "\($source) \(join(" "))"' \
+  "$manifest" |
+  while read -r source names; do
+    # shellcheck disable=SC2086 # agent and skill names are separate arguments
+    skills add "$source" -g -y -a $agents -s $names < /dev/null
+  done
+
+extra=$(jq -r --argjson have "$have" '([.sources[]] | add) as $want | ($have - $want) | join(" ")' "$manifest")
+if [ -z "$extra" ]; then
+  echo "✓ skills match claude/skills.json ($(jq '[.sources[]] | add | length' "$manifest"))"
+elif [ "${1:-}" = "--prune" ]; then
+  # shellcheck disable=SC2086
+  skills remove -g -y -s $extra < /dev/null
+else
+  echo "! installed but not in claude/skills.json: $extra"
+  echo "  keep them: mise run dot:skills-save    remove them: mise run dot:skills --prune"
+fi

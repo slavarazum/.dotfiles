@@ -1,0 +1,3 @@
+#!/bin/sh
+#MISE description="Apply the optional macOS preferences in config.macos.toml (add --dry-run to preview)"
+exec mise -E macos bootstrap --only macos-defaults "$@"

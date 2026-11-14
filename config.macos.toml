@@ -1,0 +1,67 @@
+# Optional macOS preferences — not part of a normal bootstrap. Apply with:
+#
+#   mise run dot:macos          (same as: mise -E macos bootstrap --only macos-defaults)
+#   mise -E macos bootstrap macos defaults status    what differs right now
+#
+# Written like `defaults write <domain> <key>`; only values that differ are touched.
+
+[bootstrap.hooks]
+post-defaults = "killall Finder Dock SystemUIServer 2> /dev/null || true"
+
+[bootstrap.settings.macos.defaults.NSGlobalDomain]
+NSTableViewDefaultSizeMode = 2                  # sidebar icon size: medium
+NSNavPanelExpandedStateForSaveMode = true       # expanded save panels
+NSNavPanelExpandedStateForSaveMode2 = true
+PMPrintingExpandedStateForPrint = true          # expanded print panels
+PMPrintingExpandedStateForPrint2 = true
+NSAutomaticQuoteSubstitutionEnabled = false     # no smart quotes while typing code
+NSAutomaticSpellingCorrectionEnabled = false
+AppleKeyboardUIMode = 3                         # Tab moves focus between all controls
+ApplePressAndHoldEnabled = false                # key repeat instead of the accent popup
+
+[bootstrap.settings.macos.defaults."com.apple.print.PrintingPrefs"]
+"Quit When Finished" = true
+
+[bootstrap.settings.macos.defaults."com.apple.screensaver"]
+askForPassword = 1                              # password right after sleep or screen saver
+askForPasswordDelay = 0
+
+[bootstrap.settings.macos.defaults."com.apple.finder"]
+ShowPathbar = true
+_FXSortFoldersFirst = true
+FXDefaultSearchScope = "SCcf"                   # search the current folder
+FXEnableExtensionChangeWarning = false
+FXPreferredViewStyle = "Nlsv"                   # list view
+
+[bootstrap.settings.macos.defaults."com.apple.desktopservices"]
+DSDontWriteNetworkStores = true                 # no .DS_Store on network or USB volumes
+DSDontWriteUSBStores = true
+
+[bootstrap.settings.macos.defaults."com.apple.dock"]
+autohide = true
+autohide-delay = 0.0
+autohide-time-modifier = 0.0
+minimize-to-application = true
+showhidden = true
+show-recents = false
+mru-spaces = false                              # don't rearrange Spaces by recent use
+wvous-tr-corner = 10                            # hot corner top-right: display sleep
+wvous-tr-modifier = 0
+
+[bootstrap.settings.macos.defaults."com.apple.SoftwareUpdate"]
+AutomaticCheckEnabled = true
+ScheduleFrequency = 1
+AutomaticDownload = 1
+CriticalUpdateInstall = 1
+
+[bootstrap.settings.macos.defaults."com.apple.dt.Xcode"]
+IDEAllowUnauthenticatedAgents = true            # lets the `xcode` MCP server talk to Xcode
+ShowBuildOperationDuration = true
+
+[bootstrap.settings.macos.defaults."com.apple.TimeMachine"]
+DoNotOfferNewDisksForBackup = true
+
+[bootstrap.settings.macos.defaults."com.apple.ActivityMonitor"]
+IconType = 5                                    # CPU usage in the Dock icon
+SortColumn = "CPUUsage"
+SortDirection = 0

@@ -1,0 +1,34 @@
+#!/bin/sh
+#MISE description="What still needs a one-time sign-in or setup step on this Mac (read-only)"
+
+ok() { printf '\033[32m✓\033[0m %s\n' "$1"; }
+todo() { printf '\033[33m!\033[0m %s\n' "$1"; }
+# check <name> <fix> <command…>: ✓ when the command succeeds
+check() {
+  name=$1 fix=$2
+  shift 2
+  if "$@" > /dev/null 2>&1; then ok "$name"; else todo "$name — $fix"; fi
+}
+
+check "GitHub CLI sign-in" "gh auth login" gh auth status
+check "Vercel CLI sign-in" "vercel login" vercel whoami
+check "1Password CLI connection" "1Password ▸ Settings ▸ Developer ▸ Integrate with 1Password CLI" \
+  sh -c 'op account list --format json | grep -q "\"url\""'
+check "CodeRabbit CLI sign-in" "coderabbit auth login" sh -c 'coderabbit auth status | grep -qi "signed in"'
+
+# e.g. "plugin:sentry:sentry: https://mcp.sentry.dev/mcp (HTTP) - ! Needs authentication"
+if command -v claude > /dev/null; then
+  pending=$(claude mcp list 2> /dev/null | grep "Needs authentication" | sed -E 's/: .*//; s/.*://' | paste -sd, - | sed 's/,/, /g')
+  if [ -z "$pending" ]; then ok "Claude Code MCP server sign-ins"; else todo "Claude Code MCP servers to sign in to — run /mcp in Claude Code: $pending"; fi
+else
+  todo "Claude Code is not installed — it comes from the Brewfile"
+fi
+
+check "Xcode install" "xcodes install --latest --select" \
+  sh -c 'xcode-select -p | grep -q "^/Applications/Xcode"'
+check "Xcode first-launch setup" "sudo xcodebuild -runFirstLaunch" xcodebuild -checkFirstLaunchStatus
+check "iOS simulator runtime" "xcodebuild -downloadPlatform iOS" \
+  sh -c 'xcrun simctl list runtimes | grep -q "^iOS "'
+check "Android SDK" "open Android Studio once and finish its setup wizard" \
+  test -x "$HOME/Library/Android/sdk/platform-tools/adb"
+exit 0
