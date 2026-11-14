@@ -19,35 +19,23 @@
       "modern-web-guidance"
     ],
     "Leonxlnx/taste-skill": [
-      "brandkit",
-      "design-taste-frontend",
-      "full-output-enforcement",
-      "high-end-visual-design",
-      "imagegen-frontend-mobile",
-      "imagegen-frontend-web",
-      "industrial-brutalist-ui",
-      "minimalist-ui",
-      "redesign-existing-projects"
+      "design-taste-frontend"
     ],
     "addyosmani/web-quality-skills": [
-      "core-web-vitals",
-      "web-quality-audit"
+      "core-web-vitals"
     ],
     "antfu/skills": [
       "antfu",
       "antfu-create-pr",
       "nitro",
       "nuxt",
-      "pinia",
       "pnpm",
       "vite",
-      "vitepress",
       "vitest",
       "vue"
     ],
     "anthropics/skills": [
-      "frontend-design",
-      "webapp-testing"
+      "frontend-design"
     ],
     "better-auth/skills": [
       "better-auth-best-practices",
@@ -69,48 +57,21 @@
       "web-perf"
     ],
     "coreyhaines31/marketingskills": [
-      "ab-testing",
-      "ad-creative",
-      "ads",
       "ai-seo",
       "analytics",
-      "attribution",
-      "churn-prevention",
-      "co-marketing",
-      "cold-email",
-      "community-marketing",
-      "competitor-profiling",
-      "competitors",
       "content-strategy",
       "copy-editing",
       "copywriting",
       "cro",
       "customer-research",
-      "directory-submissions",
       "emails",
-      "events",
-      "free-tools",
       "image",
-      "influencer-marketing",
       "launch",
-      "lead-magnets",
-      "marketing-council",
       "marketing-ideas",
-      "marketing-loops",
-      "marketing-plan",
-      "marketing-psychology",
-      "offers",
       "onboarding",
       "paywalls",
-      "popups",
       "pricing",
       "product-marketing",
-      "programmatic-seo",
-      "prospecting",
-      "public-relations",
-      "referrals",
-      "revops",
-      "sales-enablement",
       "schema",
       "seo-audit",
       "signup",
@@ -166,7 +127,6 @@
       "handoff",
       "improve-codebase-architecture",
       "research",
-      "setup-pre-commit",
       "tdd",
       "teach",
       "to-questionnaire",
@@ -181,9 +141,7 @@
       "nuxt-i18n",
       "nuxt-modules",
       "nuxt-seo",
-      "nuxt-studio",
-      "nuxthub",
-      "regle"
+      "nuxt-studio"
     ],
     "pbakaus/impeccable": [
       "impeccable"
@@ -198,7 +156,6 @@
       "agent-browser"
     ],
     "vercel-labs/agent-skills": [
-      "deploy-to-vercel",
       "web-design-guidelines"
     ],
     "vercel-labs/portless": [
@@ -215,7 +172,6 @@
       "create-adaptable-composable",
       "vue-best-practices",
       "vue-debug-guides",
-      "vue-pinia-best-practices",
       "vue-router-best-practices",
       "vue-testing-best-practices"
     ],
