@@ -2,13 +2,14 @@
 
 How Claude Code (and you) check a page in every engine and on simulators.
 
-Every engine and device has an MCP server ([`scripts/lib/mcp.ts`](../scripts/lib/mcp.ts)). Browsers are on in every
-session and start only when used; device servers are turned on per project:
+Every engine and device has an MCP server, shipped as Claude Code plugins in [`plugins/`](../plugins). Browsers
+(the `stack` plugin) are on in every session and start only when used; device servers are plugins you
+install per project:
 
 ```sh
-mcp                  # what's on in this directory
-mcp ios              # xcodebuild + xcode servers for this project (mcp ios off to remove)
-mcp android          # chrome-devtools-android for this project
+claude plugin install ios@slavarazum --scope local       # xcodebuild + xcode servers, this project only
+claude plugin install android@slavarazum --scope local   # chrome-devtools-android, this project only
+claude plugin uninstall ios@slavarazum --scope local     # turn it off again
 ```
 
 | Target | Driven by | Notes |
@@ -17,8 +18,8 @@ mcp android          # chrome-devtools-android for this project
 | Your own Chrome | Claude in Chrome extension | your logins and open tabs |
 | Firefox | `firefox-devtools` MCP (Mozilla) | temporary profile that trusts the macOS keychain (portless HTTPS) |
 | Safari | `safari` MCP — Apple's `safaridriver --mcp` | built into Safari 27+; isolated automation window |
-| iOS simulator | `mcp ios`: XcodeBuildMCP, Apple's `xcode` bridge | boot, build, run, screenshot, tap; `xcode` needs Xcode open |
-| Android emulator | `android-cli` plugin, `mcp android` | after `emu` + `adb-link` |
+| iOS simulator | `ios` plugin: XcodeBuildMCP, Apple's `xcode` bridge | boot, build, run, screenshot, tap; `xcode` needs Xcode open |
+| Android emulator | `android-cli` plugin, `android` plugin | after `emu` + `adb-link` |
 
 Dev servers run through [portless](https://github.com/vercel-labs/portless), so pages are HTTPS `<app>.localhost`
 URLs signed by portless's local CA. Chrome, Safari and Firefox trust it through the macOS keychain, `sim`
@@ -37,7 +38,7 @@ Inspect the simulator's Safari from Safari on the Mac: Develop ▸ *simulator na
 ## Android emulator
 
 Claude drives the emulator through Google's `android-cli` plugin (screenshots, taps, typing, layout) and
-inspects the page in the emulator's Chrome through the `chrome-devtools-android` MCP server (`mcp android`).
+inspects the page in the emulator's Chrome through the `chrome-devtools-android` MCP server (the `android` plugin).
 
 ```sh
 emu                  # start the first virtual device in its own window (or: emu <avd>)

@@ -4,7 +4,7 @@
 # Homebrew on PATH (Apple Silicon)
 eval "$(/opt/homebrew/bin/brew shellenv)"
 
-# Personal executables, e.g. 1password-mcp linked by scripts/install.ts
+# Personal executables, e.g. 1password-mcp linked by the bootstrap task
 export PATH="$HOME/.local/bin:$PATH"
 
 # node and pnpm from mise, also for non-interactive shells (MCP servers, editors).

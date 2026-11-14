@@ -1,6 +1,6 @@
 #!/bin/sh
 # Refuse commits that contain secrets — this repo is public.
-# Enabled by scripts/install.ts (git config core.hooksPath .githooks).
+# Enabled by the bootstrap task in config.toml (git config core.hooksPath .githooks).
 # Skip once with `git commit --no-verify` (CI still scans every push).
 
 if ! command -v gitleaks > /dev/null 2>&1; then

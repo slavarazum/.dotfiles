@@ -30,7 +30,7 @@ Pick by task, regardless of any skill claiming priority:
 
 # Devices
 
-Device MCP servers are per project: run `mcp ios` or `mcp android` in the project, then restart Claude Code there.
+Device MCP servers are per project: run `claude plugin install ios@slavarazum --scope local` (or `android@slavarazum`) in the project, then restart Claude Code there.
 
 - **iOS simulator**: `xcodebuild` MCP (XcodeBuildMCP) boots simulators, builds and runs apps, takes screenshots and taps; `xcode` MCP is Apple's bridge to a running Xcode. For a web page in iOS Safari: `sim`, then `sim-url [portless app name | url]` in my shell.
 - **Android emulator**: the `android-cli` plugin drives the emulator; `chrome-devtools-android` MCP inspects Chrome inside it after `emu` and `adb-link [portless app name | port]`.

@@ -15,7 +15,7 @@ emu() {
 
 # Wire the running emulator to this Mac for web testing: `adb-link [port | portless app name]`
 #   emulator localhost:<port> → this Mac's dev server (default: this directory's portless app)
-#   this Mac's localhost:9333 → emulator Chrome DevTools (`mcp android` in Claude Code)
+#   this Mac's localhost:9333 → emulator Chrome DevTools (the `android` plugin in Claude Code)
 # Both mappings reset when the emulator restarts, so run it again after a restart.
 adb-link() {
   local target="${1:-${PWD:t}}" port="$1"

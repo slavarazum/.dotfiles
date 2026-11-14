@@ -1,4 +1,4 @@
-# iOS simulators (Xcode; see the Brewfile's iOS section). For Claude: `mcp ios`.
+# iOS simulators (Xcode; see the Brewfile's iOS section). For Claude Code: the `ios` plugin.
 
 # Boot a simulator and show it: `sim [device name or UDID]`
 # Default: $SIM_DEVICE, else the newest "iPhone NN Pro". Reuses a booted device.
