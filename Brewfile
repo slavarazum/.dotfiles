@@ -6,7 +6,7 @@ brew 'git'
 brew 'git-lfs'
 brew 'gh'
 brew 'git-delta'  # syntax-highlighted git diffs (core.pager in .gitconfig)
-brew 'mise'       # Node and pnpm (~/.config/mise/config.toml)
+brew 'mise'       # applies this repo (config.toml): runtimes, CLIs, dotfiles
 brew 'openssh'    # FIDO keys (YubiKey) — macOS's own ssh can't use them
 
 # Shell
@@ -23,9 +23,7 @@ brew 'fzf'      # fuzzy finder
 brew 'btop'     # process and resource monitor
 brew 'dust'     # disk usage tree
 brew 'jq'       # JSON processor
-brew 'oha'      # HTTP load testing
 brew 'ripgrep'  # modern grep
-brew 'xh'       # friendly HTTP client (httpie-compatible)
 brew 'zoxide'   # smarter cd
 
 # Code quality — also run in CI
@@ -49,15 +47,15 @@ cask 'ghostty'
 cask 'ngrok'
 cask 'visual-studio-code'
 
-# iOS — simulators; Claude Code drives them through the xcodebuild and xcode MCP servers (`mcp ios`)
+# iOS — simulators; Claude Code drives them through the `ios` plugin
 brew 'xcodes'  # install and switch Xcode versions: xcodes install --latest --select
 
-# Android — emulator testing; Claude Code drives it through the android-cli plugin (+ `mcp android`)
+# Android — emulator testing; Claude Code drives it through the android-cli and `android` plugins
 tap 'android/tap'
 cask 'android-studio'                          # SDK, emulator, Device Manager (SDK comes from its first-run wizard)
 cask 'android/tap/android-cli', trusted: true  # Google's agent CLI; third-party tap, so trusted explicitly
 
-# Browsers — each one has an MCP server (scripts/lib/mcp.ts); Safari ships with macOS
+# Browsers — each one has an MCP server (plugins/stack); Safari ships with macOS
 cask 'google-chrome'
 cask 'firefox'
 

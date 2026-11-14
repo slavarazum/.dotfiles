@@ -39,12 +39,12 @@ alias ncuw="pnpm dlx npm-check-updates --interactive --root --workspaces"
 
 # Network
 
+alias ports="lsof -nP -iTCP -sTCP:LISTEN"   # what is listening, and which process
 alias ip="curl -s ipinfo.io | jq -r '.ip'"
 alias ipl="ifconfig | grep -Eo 'inet (addr:)?([0-9]*\.){3}[0-9]*' | grep -Eo '([0-9]*\.){3}[0-9]*' | grep -v '127.0.0.1'"
 
 # Miscellaneous
 
-alias hosts="sudo $EDITOR /etc/hosts"
 alias quit="exit"
 alias week="date +%V"
 alias fkill="ps -e | fzf | awk '{print $1}' | xargs kill"

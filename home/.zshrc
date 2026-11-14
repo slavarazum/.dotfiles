@@ -1,5 +1,5 @@
-# Path to the dotfiles repo
-export DOTFILES="$HOME/Development/.dotfiles"
+# The dotfiles repo: ~/.config/mise is a symlink to the checkout, wherever it lives
+export DOTFILES="${${:-$HOME/.config/mise}:A}"
 
 # Homebrew and mise shims come from .zprofile (login shells)
 
