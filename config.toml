@@ -62,7 +62,7 @@ pre-dotfiles = "install -d -m 700 ~/.ssh ~/.ssh/config.d ~/.ssh/sockets"
 "~/.claude/settings.json/defaults" = { source = "claude/defaults.json", merge = "missing" }
 
 # --- Last step of every bootstrap ---------------------------------------------
-# More tasks live in tasks/: dot:skills, dot:skills-save, dot:doctor, dot:macos-system
+# More tasks live in tasks/dot/: claude, skills, skills-save, doctor, macos, macos-system
 
 [tasks.bootstrap]
 description = "Finish a bootstrap: skills, repo hooks, then what still needs signing in"
@@ -72,6 +72,7 @@ run = [
   "chflags nohidden ~/Library",
   # gitleaks pre-commit hook for this repo (it's public)
   "git -C ~/.config/mise config core.hooksPath .githooks",
+  "mise run dot:claude",
   "mise run dot:skills",
   "mise run dot:doctor",
 ]

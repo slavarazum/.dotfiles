@@ -1,0 +1,12 @@
+{
+  "mcpServers": {
+    "xcodebuild": {
+      "command": "${HOME}/.local/share/mise/shims/xcodebuildmcp",
+      "args": ["mcp"]
+    },
+    "xcode": {
+      "command": "xcrun",
+      "args": ["mcpbridge"]
+    }
+  }
+}

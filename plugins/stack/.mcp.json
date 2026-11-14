@@ -1,0 +1,24 @@
+{
+  "mcpServers": {
+    "chrome-devtools": {
+      "command": "${HOME}/.local/share/mise/shims/chrome-devtools-mcp",
+      "args": ["--isolated", "--no-usage-statistics"]
+    },
+    "firefox-devtools": {
+      "command": "${HOME}/.local/share/mise/shims/firefox-devtools-mcp",
+      "args": ["--pref", "security.enterprise_roots.enabled=true"]
+    },
+    "safari": {
+      "command": "/usr/bin/safaridriver",
+      "args": ["--mcp"]
+    },
+    "fallow": {
+      "command": "${HOME}/.local/share/mise/shims/fallow-mcp"
+    },
+    "nuxt-docs": { "type": "http", "url": "https://nuxt.com/mcp" },
+    "vue-docs": { "type": "http", "url": "https://mcp.vue-mcp.org/mcp" },
+    "better-auth-docs": { "type": "http", "url": "https://mcp.better-auth.com/mcp" },
+    "motion": { "type": "http", "url": "https://mcp.motion.dev" },
+    "threejs-resources": { "type": "http", "url": "https://threejsresources.com/api/mcp" }
+  }
+}

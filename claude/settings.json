@@ -4,6 +4,7 @@
     "ENABLE_CLAUDEAI_MCP_SERVERS": "false"
   },
   "enabledPlugins": {
+    "stack@slavarazum": true,
     "vercel-plugin@vercel": true,
     "convex@claude-plugins-official": true,
     "sentry@claude-plugins-official": true,

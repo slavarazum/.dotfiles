@@ -1,0 +1,6 @@
+{
+  "name": "ios",
+  "version": "1.0.0",
+  "description": "iOS simulators (XcodeBuildMCP) and Apple's Xcode bridge. Enable per project.",
+  "author": { "name": "Slava Razum" }
+}

@@ -1,0 +1,18 @@
+#!/bin/sh
+#MISE description="Register this repo as a Claude Code plugin marketplace and install its `stack` plugin"
+# Other plugins are declared in claude/settings.json; Claude Code downloads those itself.
+set -eu
+
+if ! command -v claude > /dev/null; then
+  echo "! Claude Code is not installed — skipping its plugins"
+  exit 0
+fi
+
+# The real path: Claude Code doesn't read a marketplace through a symlink
+repo=$(cd "${MISE_CONFIG_DIR:-$HOME/.config/mise}" && pwd -P)
+
+claude plugin marketplace list --json | jq -e 'any(.[]; .name == "slavarazum")' > /dev/null ||
+  claude plugin marketplace add "$repo"
+claude plugin list --json | jq -e 'any(.[]; .id == "stack@slavarazum")' > /dev/null ||
+  claude plugin install stack@slavarazum
+echo "✓ Claude Code plugin stack@slavarazum installed (after editing plugins/: bump its version, then claude plugin update stack@slavarazum)"

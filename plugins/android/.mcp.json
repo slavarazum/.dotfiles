@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "chrome-devtools-android": {
+      "command": "${HOME}/.local/share/mise/shims/chrome-devtools-mcp",
+      "args": ["--wsEndpoint=ws://127.0.0.1:9333/devtools/browser/", "--no-usage-statistics"]
+    }
+  }
+}

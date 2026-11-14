@@ -1,0 +1,24 @@
+{
+  "name": "slavarazum",
+  "owner": { "name": "Slava Razum", "url": "https://github.com/slavarazum" },
+  "metadata": {
+    "description": "MCP servers for web development: every browser engine, framework docs, iOS simulators and Android emulators"
+  },
+  "plugins": [
+    {
+      "name": "stack",
+      "source": "./plugins/stack",
+      "description": "Chrome, Firefox and Safari DevTools, fallow, and docs for Nuxt, Vue, Better Auth, Motion and Three.js"
+    },
+    {
+      "name": "ios",
+      "source": "./plugins/ios",
+      "description": "iOS simulators (XcodeBuildMCP) and Apple's Xcode bridge. Enable per project."
+    },
+    {
+      "name": "android",
+      "source": "./plugins/android",
+      "description": "Chrome DevTools for Chrome inside the Android emulator. Enable per project."
+    }
+  ]
+}

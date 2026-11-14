@@ -20,6 +20,12 @@ check "CodeRabbit CLI sign-in" "coderabbit auth login" sh -c 'coderabbit auth st
 if command -v claude > /dev/null; then
   pending=$(claude mcp list 2> /dev/null | grep "Needs authentication" | sed -E 's/: .*//; s/.*://' | paste -sd, - | sed 's/,/, /g')
   if [ -z "$pending" ]; then ok "Claude Code MCP server sign-ins"; else todo "Claude Code MCP servers to sign in to — run /mcp in Claude Code: $pending"; fi
+  # Claude Code downloads plugins enabled in settings by itself; say so if one is still missing
+  installed=$(claude plugin list --json 2> /dev/null | jq -c '[.[].id]')
+  missing=$(jq -r --argjson have "${installed:-[]}" \
+    '[.enabledPlugins | to_entries[] | select(.value and (.key | endswith("@synced") | not)) | .key] - $have | join(" ")' \
+    "${MISE_CONFIG_DIR:-$HOME/.config/mise}/claude/settings.json")
+  if [ -z "$missing" ]; then ok "Claude Code plugins installed"; else todo "Claude Code plugins not installed yet — start Claude Code once, or: claude plugin install <name> for: $missing"; fi
 else
   todo "Claude Code is not installed — it comes from the Brewfile"
 fi

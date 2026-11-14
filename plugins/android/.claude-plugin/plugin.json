@@ -1,0 +1,6 @@
+{
+  "name": "android",
+  "version": "1.0.0",
+  "description": "Chrome DevTools for Chrome inside the Android emulator. Enable per project.",
+  "author": { "name": "Slava Razum" }
+}
