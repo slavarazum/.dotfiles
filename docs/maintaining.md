@@ -7,8 +7,8 @@
 
 | What | Where | Then |
 | --- | --- | --- |
-| A Mac app or native CLI | `Brewfile` (`cask '…'` / `brew '…'`; third-party casks get `trusted: true`) | `mise bootstrap` |
-| A runtime or npm-based CLI | `config.toml` → `[tools]` (`"npm:<pkg>" = "latest"`) | `mise install` |
+| A Mac app or native CLI | `Brewfile`: `brew bundle add package_name --file ~/.config/mise/Brewfile` (`--cask` for apps; third-party casks get `trusted: true`) | `mise bootstrap` |
+| A runtime or npm-based CLI | `config.toml` → `[tools]`: `mise use -g npm:package_name` | nothing: it installs the tool and writes the line |
 | A dotfile | `home/<path as in $HOME>`. Inside `.config`, `.claude` or `.ssh` that's all; a new top-level file also needs a line in `config.toml` → `[dotfiles]` | `mise bootstrap` |
 | A Claude Code plugin | `claude/settings.json` → `enabledPlugins` (+ `extraKnownMarketplaces` for a new marketplace) | `mise bootstrap`, restart Claude Code |
 | An MCP server | `plugins/stack/.mcp.json` (or `plugins/ios`, `plugins/android`), and bump `version` in that plugin's `plugin.json` | `claude plugin update stack@slavarazum` |
@@ -29,7 +29,7 @@ mise bootstrap status      # what differs from the repo
 mise up                    # update node, pnpm and the npm CLIs
 brew upgrade               # update apps (bootstrap only installs what's missing)
 skills update -g           # update skills
-mise run dot:doctor        # what still needs signing in or setting up
+mise run dot:doctor        # sign-ins, setup steps, anything installed outside the repo
 mise run dot:macos         # optional macOS preferences (config.macos.toml)
 mise run dot:macos-system  # one-time sudo settings: Safari WebDriver, power
 ```
@@ -42,9 +42,9 @@ rm -rf ~/.config/mise && ln -s "$PWD" ~/.config/mise
 mise bootstrap --force-dotfiles
 ```
 
-`--force-dotfiles` replaces files that already exist where a symlink should go (for example an old
-`~/.hushlogin`). Then remove what the old setup left behind: `claude mcp list` should show the browser
-and docs servers once, as `plugin:stack:…`; delete user-scope duplicates with `claude mcp remove <name>`.
+`--force-dotfiles` replaces files that already exist where a symlink should go, such as an old `~/.hushlogin`.
+
+Then run `mise run dot:doctor`. Its **Outside the repo** section lists every tool the old setup left behind: copies on `PATH` from other installers, Homebrew packages missing from the `Brewfile`, old mise versions, npm globals, user-scope MCP servers and extra shell startup files. Each line ends with the command that keeps it in the repo or removes it.
 
 ## Layout
 

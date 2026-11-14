@@ -18,7 +18,7 @@ curl -fsSL https://raw.githubusercontent.com/slavarazum/.dotfiles/main/bootstrap
 2. dotfiles: everything in [`home/`](home) is symlinked into `$HOME`
 3. node, pnpm and global CLIs from `config.toml`
 4. Claude Code: plugins and settings ([`claude/`](claude)), MCP servers ([`plugins/`](plugins)), skills
-5. a checklist of what still needs a one-time sign-in
+5. a checklist of sign-ins still needed and anything installed outside the repo
 
 ## Update
 

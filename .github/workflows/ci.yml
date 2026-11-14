@@ -54,3 +54,7 @@ jobs:
           jq -e '.enabledPlugins["stack@slavarazum"]' ~/.claude/settings.json
           ~/.local/share/mise/shims/node --version
           ~/.local/share/mise/shims/vercel --version
+
+      # Read-only and always exits 0; this catches syntax and runtime errors in the checks
+      - name: Doctor
+        run: mise run dot:doctor

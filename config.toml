@@ -65,7 +65,7 @@ pre-dotfiles = "install -d -m 700 ~/.ssh ~/.ssh/config.d ~/.ssh/sockets"
 # More tasks live in tasks/dot/: claude, skills, skills-save, doctor, macos, macos-system
 
 [tasks.bootstrap]
-description = "Finish a bootstrap: skills, repo hooks, then what still needs signing in"
+description = "Finish a bootstrap: skills, repo hooks, then sign-ins and anything installed outside the repo"
 run = [
   # The 1Password plugin starts `1password-mcp` from PATH; the app ships it inside its bundle
   "[ -x /Applications/1Password.app/Contents/MacOS/1password-mcp ] && install -d ~/.local/bin && ln -sfn /Applications/1Password.app/Contents/MacOS/1password-mcp ~/.local/bin/1password-mcp || true",

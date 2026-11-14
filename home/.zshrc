@@ -29,12 +29,8 @@ source $ZSH/oh-my-zsh.sh
 # .nvmrc / .node-version / mise.toml)
 command -v mise > /dev/null && eval "$(mise activate zsh)"
 
-# pnpm global CLIs (pnpm 11+ keeps their binaries in $PNPM_HOME/bin)
-export PNPM_HOME="$HOME/Library/pnpm"
-case ":$PATH:" in
-  *":$PNPM_HOME/bin:"*) ;;
-  *) export PATH="$PNPM_HOME/bin:$PATH" ;;
-esac
+# Global CLIs come from config.toml too (`mise use -g npm:<name>`). pnpm has no
+# global bin dir here on purpose, so `pnpm add -g` can't install around it.
 
 # --- Shell niceties ----------------------------------------------------------
 

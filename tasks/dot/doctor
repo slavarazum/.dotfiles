@@ -1,8 +1,8 @@
 #!/bin/sh
-#MISE description="What still needs a one-time sign-in or setup step on this Mac (read-only)"
+#MISE description="What still needs a sign-in or setup step, and what is installed outside the repo (read-only)"
 
 ok() { printf '\033[32m✓\033[0m %s\n' "$1"; }
-todo() { printf '\033[33m!\033[0m %s\n' "$1"; }
+todo() { printf '\033[33m!\033[0m %s\n' "$(echo "$1" | sed "s|$HOME|~|g")"; }
 # check <name> <fix> <command…>: ✓ when the command succeeds
 check() {
   name=$1 fix=$2
@@ -37,4 +37,91 @@ check "iOS simulator runtime" "xcodebuild -downloadPlatform iOS" \
   sh -c 'xcrun simctl list runtimes | grep -q "^iOS "'
 check "Android SDK" "open Android Studio once and finish its setup wizard" \
   test -x "$HOME/Library/Android/sdk/platform-tools/adb"
+
+# --- Outside the repo ---------------------------------------------------------
+# Anything installed some other way than config.toml, the Brewfile or home/.
+# Each line names the command that adopts it into the repo or removes it.
+
+printf '\nOutside the repo\n'
+repo="${MISE_CONFIG_DIR:-$HOME/.config/mise}"
+brewfile="$repo/Brewfile"
+
+# PATH as a fresh login shell builds it, one dir per line; the caller's own PATH doesn't count
+# (the marker skips anything the shell prints while it starts)
+# shellcheck disable=SC2016 # $path expands in that zsh, not here
+path_dirs=$(cd "$HOME" && env -i HOME="$HOME" USER="$USER" TERM=dumb /bin/zsh -lic 'print -rl -- @path $path' 2> /dev/null |
+  awk 'seen; /^@path$/ { seen = 1 }')
+managed() {
+  case $1 in
+    "$HOME"/.local/share/mise/* | "$HOME"/.local/bin | "${HOMEBREW_PREFIX:-/opt/homebrew}"/* | \
+      "$HOME"/Library/Android/sdk/* | /usr/bin | /bin | /usr/sbin | /sbin | /System/* | /Library/Apple/* | \
+      /var/run/com.apple.security.cryptexd/* | /Applications/*) return 0 ;;
+  esac
+  return 1
+}
+# The managed copy of a command, if there is one
+managed_copy() {
+  echo "$path_dirs" | while read -r d; do
+    if managed "$d" && [ -x "$d/$1" ]; then echo "$d/$1" && break; fi
+  done
+}
+found=$(echo "$path_dirs" | while read -r dir; do
+  managed "$dir" && continue
+  find "$dir" -maxdepth 1 \( -type f -o -type l \) -perm -u+x 2> /dev/null | sort
+done)
+if [ -z "$found" ]; then
+  ok "Commands on PATH all come from mise, Homebrew or the system"
+else
+  echo "$found" | while read -r file; do
+    copy=$(managed_copy "$(basename "$file")")
+    if [ -n "$copy" ]; then
+      todo "$file duplicates $copy — remove it"
+    else
+      todo "$file isn't from the repo — keep: add it to the Brewfile or config.toml · drop: delete it"
+    fi
+  done
+fi
+
+# Homebrew packages not in the Brewfile. Dependencies leave with them, so only leaves are listed.
+if command -v brew > /dev/null; then
+  leaves=" $(brew leaves 2> /dev/null | paste -sd' ' -) "
+  drift=$(HOMEBREW_NO_AUTO_UPDATE=1 brew bundle cleanup --file "$brewfile" 2> /dev/null |
+    awk '/^Would uninstall formulae:/ { kind = "formula"; next }
+         /^Would uninstall casks:/ { kind = "cask"; next }
+         /^(Would|Run)/ { kind = ""; next }
+         kind != "" { print kind, $1 }' |
+    while read -r kind name; do
+      case $kind$leaves in (cask* | *" $name "*) echo "$kind $name" ;; esac
+    done)
+  if [ -z "$drift" ]; then
+    ok "Homebrew packages match the Brewfile"
+  else
+    echo "$drift" | while read -r kind name; do
+      if [ "$kind" = cask ]; then
+        todo "Homebrew cask $name isn't in the Brewfile — keep: brew bundle add --cask $name --file $brewfile · drop: brew uninstall --cask $name"
+      else
+        todo "Homebrew $name isn't in the Brewfile — keep: brew bundle add $name --file $brewfile · drop: brew uninstall $name && brew autoremove"
+      fi
+    done
+  fi
+fi
+
+# Versions mise installed earlier that nothing asks for any more
+prunable=$(mise prune --dry-run 2>&1 | sed -nE 's/^mise ([^ ]+) is prunable.*/\1/p' | paste -sd' ' -)
+if [ -z "$prunable" ]; then ok "No old mise tool versions"; else todo "Old mise tool versions: $prunable — mise prune"; fi
+
+# `npm i -g` lands inside the current node version and vanishes on the next upgrade
+if command -v npm > /dev/null; then
+  globals=$(npm ls -g --depth 0 --json 2> /dev/null | jq -r '(.dependencies // {} | keys) - ["npm", "corepack"] | join(" ")')
+  if [ -z "$globals" ]; then ok "No npm global packages outside config.toml"; else todo "npm global packages: $globals — keep: mise use -g npm:<name> · drop: npm rm -g <name>"; fi
+fi
+
+# The repo declares MCP servers in plugins/; user-scope ones live only on this Mac
+servers=$(jq -r '.mcpServers // {} | keys | join(" ")' "$HOME/.claude.json" 2> /dev/null)
+if [ -z "$servers" ]; then ok "No user-scope Claude Code MCP servers"; else todo "User-scope Claude Code MCP servers: $servers — keep: add to plugins/stack/.mcp.json · drop: claude mcp remove -s user <name>"; fi
+
+# The repo owns ~/.zprofile and ~/.zshrc; other startup files come from installers
+for file in .zshenv .zlogin .bashrc .bash_profile .profile; do
+  [ -e "$HOME/$file" ] && todo "$HOME/$file isn't from the repo — move what you need into ~/.zshrc.local, then delete it"
+done
 exit 0
