@@ -19,6 +19,11 @@
       "name": "android",
       "source": "./plugins/android",
       "description": "Chrome DevTools for Chrome inside the Android emulator. Enable per project."
+    },
+    {
+      "name": "qruto",
+      "source": "./plugins/qruto",
+      "description": "Qruto Silver theme for the desktop app: polished titanium behind frosted glass, the Q and its signal lamp. Enable per project."
     }
   ]
 }

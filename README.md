@@ -44,6 +44,9 @@ rest:
 /plugin install stack@slavarazum
 ```
 
+`qruto` is the Qruto Silver theme for the desktop app, turned on per project:
+`claude plugin install qruto@slavarazum --scope local` in the project, then a new session.
+
 ## Daily helpers
 
 - `sim`, `sim-url`, `sim-shot` / `emu`, `adb-link` — iOS simulator / Android emulator
