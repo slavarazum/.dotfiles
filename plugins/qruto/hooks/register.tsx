@@ -8,9 +8,9 @@ import { makeColors } from './make-colors.js'
 // blue-500, and the signal lamp's yellow, green and red for warning, success
 // and danger; violet takes `pro`.
 //
-// Three layers, light from the top left: the polished sheet in the backdrop
-// at the bottom, the app's panels as frosted glass over it, and what is
-// opaque (the input, cards, menus) on top, nearest the light.
+// Three layers, light from straight above: the polished sheet in the
+// backdrop at the bottom, the app's panels as frosted glass over it, and
+// what is opaque (the input, cards, menus) on top, nearest the light.
 const { theme, problems } = makeColors({
   label: 'Qruto Silver',
   roles: {
@@ -62,25 +62,41 @@ const { theme, problems } = makeColors({
   },
 })
 
-// The scene is drawn to be seen through frosted glass, so it works in large
-// shapes only: what is fine goes to mush under the blur.
+// The scene lies under frosted glass, so what is drawn in it is drawn a
+// little broader than the site would: a wall of a few units reads as the
+// edge of a cut once the glass has softened it, a hairline would not.
 //
-// A sheet of polished titanium. The light from the top left lies on it in
-// long diagonal reflections, bright and dark in turn as polished metal shows
-// them, with a breath of anodised colour, the cool ascent from sky to violet.
-// The left of the sheet lies in shade, under the sidebar, so the sidebar's
-// glass reads a step lower than the conversation's. A glint crosses it now
-// and then.
+// A sheet of polished titanium. The light lies on it in long diagonal
+// reflections, bright and dark in turn as polished metal shows them, with a
+// breath of anodised colour, the cool ascent from sky to violet. The left of
+// the sheet lies in shade, under the sidebar, so the sidebar's glass reads a
+// step lower than the conversation's.
 //
-// The Q is not a badge here but part of the metal: a polished ring set into
-// the sheet, larger than the window can hold, standing up out of it with a
-// soft shadow down and right. In its notch the signal lamp sits in a socket
-// pressed into the sheet, turning yellow, green, red as the site's does, only
-// slower, and its light spills over the metal round it in its own colour.
-// Through the glass the ring is a soft reflection and the lamp a glowing orb.
+// The Q is engraved in it as the site engraves a word (text-engraved): a
+// shallow cut, lit from straight above. Each wall that faces down throws a
+// crisp line of shade into the cut, 2.5 units, and under it a falloff in
+// three steps, each fainter and further (6, 11, 17), which the glass blends
+// into one soft shadow; each wall that faces up catches a crisp line of light
+// with a fainter one under it, and the sheet just under the cut a line of
+// its own. The floor of the cut is a shade duller than the polish round it.
 //
-// The mark moves by @media on the scene's own box. With motion reduced it
-// rests with the lamp yellow and the glint by the ring.
+// In the Q's notch the lamp sits in a round socket cut the same way, and is
+// the one raised thing there: a bead in the socket,
+// shaded in its own colour as the site shades the lamp (a reflection along
+// its top, its colour deepened toward its foot, a crisp drop under it and a
+// soft one falling off in the same three steps onto the socket's floor, all
+// in that colour, never
+// black), turning yellow, green, red as the site's does, only slower, with
+// its light spilling over the metal round it.
+//
+// What moves: now and then a gleam runs round the Q along its lit walls, as
+// a light passing over the sheet would catch the cut, and is gone again. It
+// lights a band a little wider than the wall, so it shows on the light sheet
+// too, where the wall is already white. It
+// turns as an element on its own; the walls it shows on hold still.
+//
+// The mark moves by @media on the scene's own box. With motion reduced the
+// lamp rests yellow and no gleam runs.
 const SCENE = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMid slice">
 <style>
 .b0 { stop-color: #f3f5f9 }
@@ -92,32 +108,27 @@ const SCENE = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1000" p
 .ir0 { stop-color: #00bcff; stop-opacity: 0.07 }
 .ir1 { stop-color: #7c86ff; stop-opacity: 0 }
 .ir2 { stop-color: #8e51ff; stop-opacity: 0.06 }
-.g0 { stop-color: #51a2ff; stop-opacity: 0 }
-.g1 { stop-color: #51a2ff; stop-opacity: 0.1 }
-.g2 { stop-color: #ffffff; stop-opacity: 0.55 }
-.ink { stop-color: #13161d }
-.rshade { opacity: 0.3 }
-.rimc { stroke: #ffffff; stroke-opacity: 0.9 }
-.f0 { stop-color: #ffffff }
-.fm { stop-color: #e3e7ee }
-.f1 { stop-color: #b4bbc7 }
-.t0 { stop-color: #ffffff; stop-opacity: 0 }
-.t1 { stop-color: #ffffff; stop-opacity: 0.6 }
-.t2 { stop-color: #13161d; stop-opacity: 0.12 }
-.w0 { stop-color: #eef1f6 }
-.w1 { stop-color: #cdd2db }
-.w2 { stop-color: #a9b0bc }
-.wrim { stop-color: #ffffff }
-.off { fill: #545860 }
-.spill { opacity: 0.32 }
+.floor { fill: #13161d; opacity: 0.06 }
+.fall { fill: #13161d; opacity: 0.05 }
+.shade { fill: #13161d; opacity: 0.34 }
+.lit { fill: #ffffff; opacity: 0.9 }
+.litfall { fill: #ffffff; opacity: 0.25 }
+.catch { fill: #ffffff; opacity: 0.8 }
+.k0 { stop-color: #ffffff; stop-opacity: 0 }
+.k1 { stop-color: #bfdbfe; stop-opacity: 0.5 }
+.k2 { stop-color: #ffffff; stop-opacity: 1 }
+.off { fill: #a1a5ad }
+.spill { opacity: 0.3 }
 .core { fill-opacity: 1 }
-.bdrop { opacity: 0.55 }
-.bring { opacity: 0.2 }
+.foot { opacity: 0.6 }
+.drop { opacity: 0.5 }
+.glowfall { opacity: 0.09 }
+.top { fill: #ffffff; opacity: 0.7 }
 .mark { transform: translate(808px, -42px) }
 .lamp { animation: lamp 12s ease-in-out infinite }
 .lg { animation-delay: -8s }
 .lr { animation-delay: -4s }
-.glint { animation: glint 30s cubic-bezier(0.77, 0, 0.175, 1) infinite }
+.sweep { opacity: 0; animation: sweep 22s cubic-bezier(0.77, 0, 0.175, 1) infinite }
 @keyframes lamp {
   0% { opacity: 0 }
   10% { opacity: 1 }
@@ -125,10 +136,12 @@ const SCENE = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1000" p
   43.3% { opacity: 0 }
   100% { opacity: 0 }
 }
-@keyframes glint {
-  0% { transform: translate(-900px, 0px) }
-  50% { transform: translate(2500px, 0px) }
-  100% { transform: translate(2500px, 0px) }
+@keyframes sweep {
+  0% { transform: rotate(-120deg); opacity: 0 }
+  6% { opacity: 1 }
+  34% { opacity: 1 }
+  40% { transform: rotate(240deg); opacity: 0 }
+  100% { transform: rotate(240deg); opacity: 0 }
 }
 @media (max-aspect-ratio: 3/2) {
   .mark { transform: translate(760px, -42px) }
@@ -149,28 +162,24 @@ const SCENE = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1000" p
   .side1 { stop-color: #000000; stop-opacity: 0 }
   .ir0 { stop-color: #00bcff; stop-opacity: 0.06 }
   .ir2 { stop-color: #8e51ff; stop-opacity: 0.06 }
-  .g1 { stop-color: #51a2ff; stop-opacity: 0.07 }
-  .g2 { stop-color: #dbe8ff; stop-opacity: 0.09 }
-  .ink { stop-color: #000000 }
-  .rshade { opacity: 0.8 }
-  .rimc { stroke: #ffffff; stroke-opacity: 0.16 }
-  .f0 { stop-color: #4c535f }
-  .fm { stop-color: #2a2e36 }
-  .f1 { stop-color: #14171c }
-  .t1 { stop-color: #dbe4f5; stop-opacity: 0.14 }
-  .t2 { stop-color: #000000; stop-opacity: 0.4 }
-  .w0 { stop-color: #262a31 }
-  .w1 { stop-color: #111317 }
-  .w2 { stop-color: #050608 }
-  .wrim { stop-color: #8a93a6 }
-  .off { fill: #26282c }
+  .floor { fill: #000000; opacity: 0.28 }
+  .fall { fill: #000000; opacity: 0.12 }
+  .shade { fill: #000000; opacity: 0.6 }
+  .lit { fill: #d4dcec; opacity: 0.3 }
+  .litfall { fill: #d4dcec; opacity: 0.06 }
+  .catch { fill: #d4dcec; opacity: 0.18 }
+  .k1 { stop-color: #93c5fd; stop-opacity: 0.25 }
+  .k2 { stop-color: #eff6ff; stop-opacity: 0.6 }
+  .off { fill: #3a3d44 }
   .spill { opacity: 0.24 }
-  .core { fill-opacity: 0.5 }
-  .bdrop { opacity: 0.8 }
-  .bring { opacity: 0.26 }
+  .core { fill-opacity: 0.8 }
+  .foot { opacity: 0.7 }
+  .drop { opacity: 0.6 }
+  .glowfall { opacity: 0.12 }
+  .top { fill: #ffffff; opacity: 0.35 }
 }
 @media (prefers-reduced-motion: reduce) {
-  .lamp, .glint { animation: none }
+  .lamp, .sweep { animation: none }
 }
 </style>
 <defs>
@@ -178,11 +187,11 @@ const SCENE = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1000" p
 <linearGradient id="streakl" x1="0" y1="0" x2="1" y2="0">
 <stop offset="0" stop-color="#ffffff" stop-opacity="0"/>
 <stop offset="0.08" stop-color="#ffffff" stop-opacity="0.55"/><stop offset="0.11" stop-color="#ffffff" stop-opacity="0.95"/><stop offset="0.14" stop-color="#ffffff" stop-opacity="0.35"/>
-<stop offset="0.22" stop-color="#6f7a8d" stop-opacity="0.36"/><stop offset="0.3" stop-color="#6f7a8d" stop-opacity="0.1"/>
+<stop offset="0.22" stop-color="#6f7a8d" stop-opacity="0.28"/><stop offset="0.3" stop-color="#6f7a8d" stop-opacity="0.1"/>
 <stop offset="0.36" stop-color="#ffffff" stop-opacity="0.25"/><stop offset="0.4" stop-color="#ffffff" stop-opacity="0.7"/><stop offset="0.43" stop-color="#ffffff" stop-opacity="0.2"/>
-<stop offset="0.52" stop-color="#6f7a8d" stop-opacity="0.4"/><stop offset="0.6" stop-color="#6f7a8d" stop-opacity="0.12"/>
+<stop offset="0.52" stop-color="#6f7a8d" stop-opacity="0.3"/><stop offset="0.6" stop-color="#6f7a8d" stop-opacity="0.12"/>
 <stop offset="0.66" stop-color="#ffffff" stop-opacity="0.5"/><stop offset="0.685" stop-color="#ffffff" stop-opacity="0.9"/><stop offset="0.71" stop-color="#ffffff" stop-opacity="0.3"/>
-<stop offset="0.8" stop-color="#6f7a8d" stop-opacity="0.34"/><stop offset="0.9" stop-color="#ffffff" stop-opacity="0.3"/>
+<stop offset="0.8" stop-color="#6f7a8d" stop-opacity="0.26"/><stop offset="0.9" stop-color="#ffffff" stop-opacity="0.3"/>
 <stop offset="1" stop-color="#6f7a8d" stop-opacity="0.16"/>
 </linearGradient>
 <linearGradient id="streakd" x1="0" y1="0" x2="1" y2="0">
@@ -197,27 +206,32 @@ const SCENE = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1000" p
 </linearGradient>
 <linearGradient id="irid" x1="0" y1="0" x2="1" y2="1"><stop class="ir0" offset="0"/><stop class="ir1" offset="0.5"/><stop class="ir2" offset="1"/></linearGradient>
 <linearGradient id="side" x1="0" y1="0" x2="1" y2="0"><stop class="side0" offset="0"/><stop class="side0" offset="0.19"/><stop class="side1" offset="0.29"/></linearGradient>
-<linearGradient id="glintg" x1="0" y1="0" x2="1" y2="0">
-<stop class="g0" offset="0"/><stop class="g1" offset="0.34"/><stop class="g2" offset="0.5"/><stop class="g1" offset="0.66"/><stop class="g0" offset="1"/>
-</linearGradient>
-<radialGradient id="ringshadow"><stop class="ink" offset="0.3" stop-opacity="0"/><stop class="ink" offset="0.44" stop-opacity="0.55"/><stop class="ink" offset="0.62" stop-opacity="0.7"/><stop class="ink" offset="0.8" stop-opacity="0.55"/><stop class="ink" offset="0.9" stop-opacity="0.18"/><stop class="ink" offset="1" stop-opacity="0"/></radialGradient>
-<radialGradient id="notchfade"><stop offset="0" stop-color="#000000"/><stop offset="0.72" stop-color="#000000"/><stop offset="1" stop-color="#000000" stop-opacity="0"/></radialGradient>
-<mask id="notchsoft" maskUnits="userSpaceOnUse" x="-200" y="-200" width="1300" height="1300"><rect x="-200" y="-200" width="1300" height="1300" fill="#ffffff"/><circle cx="584.2" cy="673.2" r="144" fill="url(#notchfade)"/></mask>
-<mask id="notch" maskUnits="userSpaceOnUse" x="-200" y="-200" width="1300" height="1300"><rect x="-200" y="-200" width="1300" height="1300" fill="#ffffff"/><circle cx="584.2" cy="673.2" r="107.2" fill="#000000"/></mask>
-<linearGradient id="face" x1="0" y1="0" x2="1" y2="1"><stop class="f0" offset="0"/><stop class="fm" offset="0.5"/><stop class="f1" offset="1"/></linearGradient>
-<radialGradient id="tube" gradientUnits="userSpaceOnUse" cx="372.4" cy="372" r="364.3"><stop class="t0" offset="0.5"/><stop class="t1" offset="0.63"/><stop class="t0" offset="0.78"/><stop class="t2" offset="0.97"/></radialGradient>
-<radialGradient id="wellg" cx="0.62" cy="0.66" r="0.62" fx="0.64" fy="0.7"><stop class="w0" offset="0"/><stop class="w1" offset="0.72"/><stop class="w2" offset="1"/></radialGradient>
-<linearGradient id="wellrim" x1="0" y1="0" x2="1" y2="1"><stop class="wrim" offset="0.55" stop-opacity="0"/><stop class="wrim" offset="1" stop-opacity="0.75"/></linearGradient>
-<radialGradient id="sy"><stop offset="0" stop-color="#f0b100" stop-opacity="0.8"/><stop offset="0.3" stop-color="#f0b100" stop-opacity="0.35"/><stop offset="1" stop-color="#f0b100" stop-opacity="0"/></radialGradient>
-<radialGradient id="sg"><stop offset="0" stop-color="#00c950" stop-opacity="0.8"/><stop offset="0.3" stop-color="#00c950" stop-opacity="0.35"/><stop offset="1" stop-color="#00c950" stop-opacity="0"/></radialGradient>
-<radialGradient id="sr"><stop offset="0" stop-color="#fb2c36" stop-opacity="0.8"/><stop offset="0.3" stop-color="#fb2c36" stop-opacity="0.35"/><stop offset="1" stop-color="#fb2c36" stop-opacity="0"/></radialGradient>
-<radialGradient id="dropy"><stop offset="0.55" stop-color="#d08700" stop-opacity="0.6"/><stop offset="1" stop-color="#d08700" stop-opacity="0"/></radialGradient>
-<radialGradient id="dropg"><stop offset="0.55" stop-color="#00a63e" stop-opacity="0.6"/><stop offset="1" stop-color="#00a63e" stop-opacity="0"/></radialGradient>
-<radialGradient id="dropr"><stop offset="0.55" stop-color="#e7000b" stop-opacity="0.6"/><stop offset="1" stop-color="#e7000b" stop-opacity="0"/></radialGradient>
-<radialGradient id="shine" cx="0.36" cy="0.3" r="0.55"><stop offset="0" stop-color="#ffffff" stop-opacity="0.9"/><stop offset="0.4" stop-color="#ffffff" stop-opacity="0.22"/><stop offset="1" stop-color="#ffffff" stop-opacity="0"/></radialGradient>
-<radialGradient id="deepy" cx="0.42" cy="0.38" r="0.7"><stop offset="0.5" stop-color="#a65f00" stop-opacity="0"/><stop offset="1" stop-color="#a65f00" stop-opacity="0.7"/></radialGradient>
-<radialGradient id="deepg" cx="0.42" cy="0.38" r="0.7"><stop offset="0.5" stop-color="#008236" stop-opacity="0"/><stop offset="1" stop-color="#008236" stop-opacity="0.7"/></radialGradient>
-<radialGradient id="deepr" cx="0.42" cy="0.38" r="0.7"><stop offset="0.5" stop-color="#c10007" stop-opacity="0"/><stop offset="1" stop-color="#c10007" stop-opacity="0.7"/></radialGradient>
+<linearGradient id="gleam" gradientUnits="userSpaceOnUse" x1="0" y1="-150" x2="0" y2="150"><stop class="k0" offset="0"/><stop class="k1" offset="0.36"/><stop class="k2" offset="0.5"/><stop class="k1" offset="0.64"/><stop class="k0" offset="1"/></linearGradient>
+<radialGradient id="sy"><stop offset="0" stop-color="#f0b100" stop-opacity="0.8"/><stop offset="0.3" stop-color="#f0b100" stop-opacity="0.3"/><stop offset="1" stop-color="#f0b100" stop-opacity="0"/></radialGradient>
+<radialGradient id="sg"><stop offset="0" stop-color="#00c950" stop-opacity="0.8"/><stop offset="0.3" stop-color="#00c950" stop-opacity="0.3"/><stop offset="1" stop-color="#00c950" stop-opacity="0"/></radialGradient>
+<radialGradient id="sr"><stop offset="0" stop-color="#fb2c36" stop-opacity="0.8"/><stop offset="0.3" stop-color="#fb2c36" stop-opacity="0.3"/><stop offset="1" stop-color="#fb2c36" stop-opacity="0"/></radialGradient>
+<linearGradient id="dy" x1="0" y1="0" x2="0" y2="1"><stop offset="0.35" stop-color="#a65f00" stop-opacity="0"/><stop offset="1" stop-color="#a65f00" stop-opacity="0.55"/></linearGradient>
+<linearGradient id="dg" x1="0" y1="0" x2="0" y2="1"><stop offset="0.35" stop-color="#008236" stop-opacity="0"/><stop offset="1" stop-color="#008236" stop-opacity="0.55"/></linearGradient>
+<linearGradient id="dr" x1="0" y1="0" x2="0" y2="1"><stop offset="0.35" stop-color="#c10007" stop-opacity="0"/><stop offset="1" stop-color="#c10007" stop-opacity="0.55"/></linearGradient>
+<radialGradient id="sheen" cx="0.5" cy="0.22" r="0.5" fx="0.5" fy="0.14"><stop offset="0" stop-color="#ffffff" stop-opacity="0.45"/><stop offset="1" stop-color="#ffffff" stop-opacity="0"/></radialGradient>
+<mask id="qs" maskUnits="userSpaceOnUse" x="-200" y="-200" width="1300" height="1300"><rect x="-200" y="-200" width="1300" height="1300" fill="#ffffff"/><path fill-rule="evenodd" d="M659.21 596.62A364.3 364.3 0 1 0 486.76 717.89A107.2 107.2 0 0 1 659.21 596.62ZM554.5 372A182.1 182.1 0 1 0 190.3 372A182.1 182.1 0 1 0 554.5 372Z" fill="#000000" transform="translate(0 2.5)"/></mask>
+<mask id="qf0" maskUnits="userSpaceOnUse" x="-200" y="-200" width="1300" height="1300"><rect x="-200" y="-200" width="1300" height="1300" fill="#ffffff"/><path fill-rule="evenodd" d="M659.21 596.62A364.3 364.3 0 1 0 486.76 717.89A107.2 107.2 0 0 1 659.21 596.62ZM554.5 372A182.1 182.1 0 1 0 190.3 372A182.1 182.1 0 1 0 554.5 372Z" fill="#000000" transform="translate(0 6)"/></mask>
+<mask id="qf1" maskUnits="userSpaceOnUse" x="-200" y="-200" width="1300" height="1300"><rect x="-200" y="-200" width="1300" height="1300" fill="#ffffff"/><path fill-rule="evenodd" d="M659.21 596.62A364.3 364.3 0 1 0 486.76 717.89A107.2 107.2 0 0 1 659.21 596.62ZM554.5 372A182.1 182.1 0 1 0 190.3 372A182.1 182.1 0 1 0 554.5 372Z" fill="#000000" transform="translate(0 11)"/></mask>
+<mask id="qf2" maskUnits="userSpaceOnUse" x="-200" y="-200" width="1300" height="1300"><rect x="-200" y="-200" width="1300" height="1300" fill="#ffffff"/><path fill-rule="evenodd" d="M659.21 596.62A364.3 364.3 0 1 0 486.76 717.89A107.2 107.2 0 0 1 659.21 596.62ZM554.5 372A182.1 182.1 0 1 0 190.3 372A182.1 182.1 0 1 0 554.5 372Z" fill="#000000" transform="translate(0 17)"/></mask>
+<mask id="ql" maskUnits="userSpaceOnUse" x="-200" y="-200" width="1300" height="1300"><rect x="-200" y="-200" width="1300" height="1300" fill="#ffffff"/><path fill-rule="evenodd" d="M659.21 596.62A364.3 364.3 0 1 0 486.76 717.89A107.2 107.2 0 0 1 659.21 596.62ZM554.5 372A182.1 182.1 0 1 0 190.3 372A182.1 182.1 0 1 0 554.5 372Z" fill="#000000" transform="translate(0 -1.5)"/></mask>
+<mask id="qlf" maskUnits="userSpaceOnUse" x="-200" y="-200" width="1300" height="1300"><rect x="-200" y="-200" width="1300" height="1300" fill="#ffffff"/><path fill-rule="evenodd" d="M659.21 596.62A364.3 364.3 0 1 0 486.76 717.89A107.2 107.2 0 0 1 659.21 596.62ZM554.5 372A182.1 182.1 0 1 0 190.3 372A182.1 182.1 0 1 0 554.5 372Z" fill="#000000" transform="translate(0 -5)"/></mask>
+<mask id="qwall" maskUnits="userSpaceOnUse" x="-200" y="-200" width="1300" height="1300"><path fill-rule="evenodd" d="M659.21 596.62A364.3 364.3 0 1 0 486.76 717.89A107.2 107.2 0 0 1 659.21 596.62ZM554.5 372A182.1 182.1 0 1 0 190.3 372A182.1 182.1 0 1 0 554.5 372Z" fill="#ffffff"/><path fill-rule="evenodd" d="M659.21 596.62A364.3 364.3 0 1 0 486.76 717.89A107.2 107.2 0 0 1 659.21 596.62ZM554.5 372A182.1 182.1 0 1 0 190.3 372A182.1 182.1 0 1 0 554.5 372Z" fill="#000000" transform="translate(0 -18)"/></mask>
+<mask id="qout" maskUnits="userSpaceOnUse" x="-200" y="-200" width="1300" height="1300"><rect x="-200" y="-200" width="1300" height="1300" fill="#ffffff"/><path fill-rule="evenodd" d="M659.21 596.62A364.3 364.3 0 1 0 486.76 717.89A107.2 107.2 0 0 1 659.21 596.62ZM554.5 372A182.1 182.1 0 1 0 190.3 372A182.1 182.1 0 1 0 554.5 372Z" fill="#000000"/></mask>
+<mask id="ss" maskUnits="userSpaceOnUse" x="-200" y="-200" width="1300" height="1300"><rect x="-200" y="-200" width="1300" height="1300" fill="#ffffff"/><circle cx="584.2" cy="675.7" r="84" fill="#000000"/></mask>
+<mask id="sf0" maskUnits="userSpaceOnUse" x="-200" y="-200" width="1300" height="1300"><rect x="-200" y="-200" width="1300" height="1300" fill="#ffffff"/><circle cx="584.2" cy="679.2" r="84" fill="#000000"/></mask>
+<mask id="sf1" maskUnits="userSpaceOnUse" x="-200" y="-200" width="1300" height="1300"><rect x="-200" y="-200" width="1300" height="1300" fill="#ffffff"/><circle cx="584.2" cy="684.2" r="84" fill="#000000"/></mask>
+<mask id="sf2" maskUnits="userSpaceOnUse" x="-200" y="-200" width="1300" height="1300"><rect x="-200" y="-200" width="1300" height="1300" fill="#ffffff"/><circle cx="584.2" cy="690.2" r="84" fill="#000000"/></mask>
+<mask id="sl" maskUnits="userSpaceOnUse" x="-200" y="-200" width="1300" height="1300"><rect x="-200" y="-200" width="1300" height="1300" fill="#ffffff"/><circle cx="584.2" cy="671.7" r="84" fill="#000000"/></mask>
+<mask id="slf" maskUnits="userSpaceOnUse" x="-200" y="-200" width="1300" height="1300"><rect x="-200" y="-200" width="1300" height="1300" fill="#ffffff"/><circle cx="584.2" cy="668.2" r="84" fill="#000000"/></mask>
+<mask id="sout" maskUnits="userSpaceOnUse" x="-200" y="-200" width="1300" height="1300"><rect x="-200" y="-200" width="1300" height="1300" fill="#ffffff"/><circle cx="584.2" cy="673.2" r="84" fill="#000000"/></mask>
+<mask id="btop" maskUnits="userSpaceOnUse" x="-200" y="-200" width="1300" height="1300"><rect x="-200" y="-200" width="1300" height="1300" fill="#ffffff"/><circle cx="584.2" cy="675.7" r="62" fill="#000000"/></mask>
+<mask id="bfoot" maskUnits="userSpaceOnUse" x="-200" y="-200" width="1300" height="1300"><rect x="-200" y="-200" width="1300" height="1300" fill="#ffffff"/><circle cx="584.2" cy="670.2" r="62" fill="#000000"/></mask>
+<mask id="bout" maskUnits="userSpaceOnUse" x="-200" y="-200" width="1300" height="1300"><rect x="-200" y="-200" width="1300" height="1300" fill="#ffffff"/><circle cx="584.2" cy="673.2" r="62" fill="#000000"/></mask>
 </defs>
 <rect x="0" y="0" width="1600" height="1000" fill="url(#base)"/>
 <g transform="rotate(-26 800 500)">
@@ -227,31 +241,30 @@ const SCENE = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1000" p
 <rect x="0" y="0" width="1600" height="1000" fill="url(#irid)"/>
 <rect x="0" y="0" width="1600" height="1000" fill="url(#side)"/>
 <g class="mark">
-<g class="lamp ly" opacity="1"><circle class="spill" cx="586.3" cy="675.3" r="460" fill="url(#sy)"/></g>
-<g class="lamp lg" opacity="0"><circle class="spill" cx="586.3" cy="675.3" r="460" fill="url(#sg)"/></g>
-<g class="lamp lr" opacity="0"><circle class="spill" cx="586.3" cy="675.3" r="460" fill="url(#sr)"/></g>
-<g transform="translate(24 34)"><circle class="rshade" cx="372.4" cy="372" r="438" fill="url(#ringshadow)" mask="url(#notchsoft)"/></g>
-<g transform="translate(-3 -3)"><circle class="rimc" cx="372.4" cy="372" r="273.2" fill="none" stroke-width="182.2" mask="url(#notch)"/></g>
-<circle cx="372.4" cy="372" r="273.2" fill="none" stroke="url(#face)" stroke-width="182.2" mask="url(#notch)"/>
-<circle cx="372.4" cy="372" r="273.2" fill="none" stroke="url(#tube)" stroke-width="182.2" mask="url(#notch)"/>
-<circle cx="586.3" cy="675.3" r="84" fill="url(#wellg)"/>
-<circle cx="586.3" cy="675.3" r="82.5" fill="none" stroke="url(#wellrim)" stroke-width="3"/>
-<g class="lamp ly" opacity="1"><circle class="bring" cx="586.3" cy="675.3" r="73.5" fill="#f0b100"/><circle class="bdrop" cx="593.8" cy="687.3" r="69" fill="url(#dropy)"/></g>
-<g class="lamp lg" opacity="0"><circle class="bring" cx="586.3" cy="675.3" r="73.5" fill="#00c950"/><circle class="bdrop" cx="593.8" cy="687.3" r="69" fill="url(#dropg)"/></g>
-<g class="lamp lr" opacity="0"><circle class="bring" cx="586.3" cy="675.3" r="73.5" fill="#fb2c36"/><circle class="bdrop" cx="593.8" cy="687.3" r="69" fill="url(#dropr)"/></g>
-<circle class="off" cx="586.3" cy="675.3" r="56.6"/>
-<g class="lamp ly" opacity="1"><circle class="core" cx="586.3" cy="675.3" r="56.6" fill="#f0b100"/><circle cx="586.3" cy="675.3" r="56.6" fill="url(#deepy)"/></g>
-<g class="lamp lg" opacity="0"><circle class="core" cx="586.3" cy="675.3" r="56.6" fill="#00c950"/><circle cx="586.3" cy="675.3" r="56.6" fill="url(#deepg)"/></g>
-<g class="lamp lr" opacity="0"><circle class="core" cx="586.3" cy="675.3" r="56.6" fill="#fb2c36"/><circle cx="586.3" cy="675.3" r="56.6" fill="url(#deepr)"/></g>
-<circle cx="586.3" cy="675.3" r="56.6" fill="url(#shine)"/>
+<g class="lamp ly" opacity="1"><circle cx="584.2" cy="673.2" r="230" class="spill" fill="url(#sy)"/></g>
+<g class="lamp lg" opacity="0"><circle cx="584.2" cy="673.2" r="230" class="spill" fill="url(#sg)"/></g>
+<g class="lamp lr" opacity="0"><circle cx="584.2" cy="673.2" r="230" class="spill" fill="url(#sr)"/></g>
+<path fill-rule="evenodd" d="M659.21 596.62A364.3 364.3 0 1 0 486.76 717.89A107.2 107.2 0 0 1 659.21 596.62ZM554.5 372A182.1 182.1 0 1 0 190.3 372A182.1 182.1 0 1 0 554.5 372Z" class="floor"/>
+<path fill-rule="evenodd" d="M659.21 596.62A364.3 364.3 0 1 0 486.76 717.89A107.2 107.2 0 0 1 659.21 596.62ZM554.5 372A182.1 182.1 0 1 0 190.3 372A182.1 182.1 0 1 0 554.5 372Z" class="fall" mask="url(#qf0)"/><path fill-rule="evenodd" d="M659.21 596.62A364.3 364.3 0 1 0 486.76 717.89A107.2 107.2 0 0 1 659.21 596.62ZM554.5 372A182.1 182.1 0 1 0 190.3 372A182.1 182.1 0 1 0 554.5 372Z" class="fall" mask="url(#qf1)"/><path fill-rule="evenodd" d="M659.21 596.62A364.3 364.3 0 1 0 486.76 717.89A107.2 107.2 0 0 1 659.21 596.62ZM554.5 372A182.1 182.1 0 1 0 190.3 372A182.1 182.1 0 1 0 554.5 372Z" class="fall" mask="url(#qf2)"/>
+<path fill-rule="evenodd" d="M659.21 596.62A364.3 364.3 0 1 0 486.76 717.89A107.2 107.2 0 0 1 659.21 596.62ZM554.5 372A182.1 182.1 0 1 0 190.3 372A182.1 182.1 0 1 0 554.5 372Z" class="shade" mask="url(#qs)"/>
+<path fill-rule="evenodd" d="M659.21 596.62A364.3 364.3 0 1 0 486.76 717.89A107.2 107.2 0 0 1 659.21 596.62ZM554.5 372A182.1 182.1 0 1 0 190.3 372A182.1 182.1 0 1 0 554.5 372Z" class="litfall" mask="url(#qlf)"/>
+<path fill-rule="evenodd" d="M659.21 596.62A364.3 364.3 0 1 0 486.76 717.89A107.2 107.2 0 0 1 659.21 596.62ZM554.5 372A182.1 182.1 0 1 0 190.3 372A182.1 182.1 0 1 0 554.5 372Z" class="lit" mask="url(#ql)"/>
+<path fill-rule="evenodd" d="M659.21 596.62A364.3 364.3 0 1 0 486.76 717.89A107.2 107.2 0 0 1 659.21 596.62ZM554.5 372A182.1 182.1 0 1 0 190.3 372A182.1 182.1 0 1 0 554.5 372Z" class="catch" transform="translate(0 1.5)" mask="url(#qout)"/>
+<g mask="url(#qwall)"><g transform="translate(372.4 372)"><g class="sweep"><path d="M0 0L400 -170L400 170Z" fill="url(#gleam)"/></g></g></g>
+<circle cx="584.2" cy="673.2" r="84" class="floor"/><circle cx="584.2" cy="673.2" r="84" class="fall" mask="url(#sf0)"/><circle cx="584.2" cy="673.2" r="84" class="fall" mask="url(#sf1)"/><circle cx="584.2" cy="673.2" r="84" class="fall" mask="url(#sf2)"/><circle cx="584.2" cy="673.2" r="84" class="shade" mask="url(#ss)"/><circle cx="584.2" cy="673.2" r="84" class="litfall" mask="url(#slf)"/><circle cx="584.2" cy="673.2" r="84" class="lit" mask="url(#sl)"/><circle cx="584.2" cy="674.7" r="84" class="catch" mask="url(#sout)"/>
+<circle cx="584.2" cy="673.2" r="62" class="off"/>
+<g class="lamp ly" opacity="1"><circle cx="584.2" cy="678.2" r="62" class="glowfall" fill="#a65f00" mask="url(#bout)"/><circle cx="584.2" cy="682.2" r="62" class="glowfall" fill="#a65f00" mask="url(#bout)"/><circle cx="584.2" cy="687.2" r="62" class="glowfall" fill="#a65f00" mask="url(#bout)"/><circle cx="584.2" cy="675.2" r="62" class="drop" fill="#a65f00" mask="url(#bout)"/><circle cx="584.2" cy="673.2" r="62" class="core" fill="#f0b100"/><circle cx="584.2" cy="673.2" r="62" fill="url(#dy)"/><circle cx="584.2" cy="673.2" r="62" class="foot" fill="#a65f00" mask="url(#bfoot)"/></g>
+<g class="lamp lg" opacity="0"><circle cx="584.2" cy="678.2" r="62" class="glowfall" fill="#008236" mask="url(#bout)"/><circle cx="584.2" cy="682.2" r="62" class="glowfall" fill="#008236" mask="url(#bout)"/><circle cx="584.2" cy="687.2" r="62" class="glowfall" fill="#008236" mask="url(#bout)"/><circle cx="584.2" cy="675.2" r="62" class="drop" fill="#008236" mask="url(#bout)"/><circle cx="584.2" cy="673.2" r="62" class="core" fill="#00c950"/><circle cx="584.2" cy="673.2" r="62" fill="url(#dg)"/><circle cx="584.2" cy="673.2" r="62" class="foot" fill="#008236" mask="url(#bfoot)"/></g>
+<g class="lamp lr" opacity="0"><circle cx="584.2" cy="678.2" r="62" class="glowfall" fill="#c10007" mask="url(#bout)"/><circle cx="584.2" cy="682.2" r="62" class="glowfall" fill="#c10007" mask="url(#bout)"/><circle cx="584.2" cy="687.2" r="62" class="glowfall" fill="#c10007" mask="url(#bout)"/><circle cx="584.2" cy="675.2" r="62" class="drop" fill="#c10007" mask="url(#bout)"/><circle cx="584.2" cy="673.2" r="62" class="core" fill="#fb2c36"/><circle cx="584.2" cy="673.2" r="62" fill="url(#dr)"/><circle cx="584.2" cy="673.2" r="62" class="foot" fill="#c10007" mask="url(#bfoot)"/></g>
+<circle cx="584.2" cy="673.2" r="62" class="top" mask="url(#btop)"/><circle cx="584.2" cy="673.2" r="62" fill="url(#sheen)"/>
 </g>
-<g class="glint" transform="translate(300 0)"><rect x="-260" y="-500" width="520" height="2000" fill="url(#glintg)" transform="rotate(24)"/></g>
 </svg>`
 
 // Two ways the panels can sit over the scene, switched by /qruto-glass and
 // kept across sessions. Frosted (the default): the panels are glass over the
 // polished sheet, and the strips the app paints inside them dissolve into
-// it. Solid: each panel takes its own flat surface, and the conversation
+// it. The glass is only lightly frosted, so the engraving still reads as a
+// cut through it: at a blur of 8 its walls were gone. Solid: each panel takes its own flat surface, and the conversation
 // shows the sheet bare, with the strips round the input lying on it.
 type Glass = 'solid' | 'frosted'
 
@@ -261,7 +274,7 @@ const look = (glass: Glass): ThemeSetArgs => ({
   colors: theme,
   backdrop: {
     scene: 'qruto-silver',
-    glass: glass === 'frosted' ? { blur: 16, opacity: 0.58 } : false,
+    glass: glass === 'frosted' ? { blur: 3, opacity: 0.5 } : false,
   },
 })
 
@@ -311,7 +324,7 @@ export const register: Register = on => {
     return (
       <Svg
         source={SCENE}
-        alt="Polished silver titanium with long reflections, the Qruto Q set into it as a ring, its signal lamp turning yellow, green and red"
+        alt="Polished silver titanium with the Qruto Q engraved in it, its signal lamp turning yellow, green and red"
         isInteractive
       />
     )
