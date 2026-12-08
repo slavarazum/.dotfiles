@@ -11,7 +11,6 @@ brew 'openssh'    # FIDO keys (YubiKey) — macOS's own ssh can't use them
 
 # Shell
 brew 'starship'
-brew 'tmux'
 brew 'zsh-autosuggestions'
 brew 'zsh-syntax-highlighting'
 
