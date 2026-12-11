@@ -16,7 +16,7 @@ repo and applied by `mise bootstrap`.
 | Linear | `linear` plugin | `claude/settings.json` |
 | Figma | `figma` plugin (design context, canvas) | `claude/settings.json` |
 | 1Password | `1password` plugin (secret names, never values) + `op` CLI | `claude/settings.json`, Brewfile |
-| CodeRabbit | `coderabbit` plugin (`/coderabbit:review`) + CLI | `claude/settings.json`, Brewfile |
+| CodeRabbit | `coderabbit` plugin (`/coderabbit:code-review`) + CLI | `claude/settings.json`, Brewfile |
 | GitHub | `gh` CLI — cheaper for agents than an MCP server | Brewfile |
 | Better Auth | `better-auth-docs` MCP + skills | `plugins/stack`, `claude/skills.json` |
 | Docs | `nuxt-docs`, `vue-docs`, `motion`, `threejs-resources` MCP servers | `plugins/stack` |

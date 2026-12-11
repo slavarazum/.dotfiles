@@ -34,7 +34,7 @@ are the ones you've used most.
 | A bug you can't pin down | `diagnosing-bugs` |
 | Dead code, duplication, architecture drift | `fallow`, `dry-refactoring`, `improve-codebase-architecture` |
 | A second opinion on the whole codebase | `improve` (writes plans for other agents to carry out) |
-| Review before pushing | `/coderabbit:review`, `/code-review` |
+| Review before pushing | `/coderabbit:code-review`, `/code-review` |
 | Issues and outside PRs piling up | `triage`, `antfu-create-pr` |
 
 ## Interface design

@@ -40,7 +40,7 @@ brew 'whisper.cpp'  # local speech-to-text
 # Dev tools
 cask '1password-cli'
 cask 'claude-code'
-cask 'coderabbit'   # AI code review CLI (coderabbit plugin: /coderabbit:review)
+cask 'coderabbit'   # AI code review CLI (coderabbit plugin: /coderabbit:code-review)
 cask 'cursor'
 cask 'ghostty'
 cask 'ngrok'
