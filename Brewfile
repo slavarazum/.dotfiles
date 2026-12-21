@@ -8,6 +8,7 @@ brew 'gh'
 brew 'git-delta'  # syntax-highlighted git diffs (core.pager in .gitconfig)
 brew 'mise'       # applies this repo (config.toml): runtimes, CLIs, dotfiles
 brew 'openssh'    # FIDO keys (YubiKey) — macOS's own ssh can't use them
+brew 'ykman'      # YubiKey settings (PINs, FIDO credentials, OTP slots)
 
 # Shell
 brew 'starship'
@@ -68,7 +69,12 @@ cask 'linear'
 cask 'protonvpn'
 cask 'raycast'
 cask 'slack'
+cask 'tailscale-app'  # mesh VPN; Rex reaches the other Mac through its own built-in Tailscale
 cask 'telegram'
+
+# Mac App Store — needs a signed-in App Store account
+brew 'mas'
+mas 'Spark', id: 6445813049  # email
 
 # Fonts
 cask 'font-monaspace'            # GitHub Monaspace — Neon/Argon/Xenon/Radon/Krypton
