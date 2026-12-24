@@ -26,6 +26,9 @@ Claude Code rewrites `~/.claude/settings.json`, so it isn't symlinked. mise merg
 ## Commands
 
 ```sh
+mise run dot:sync          # the one to remember: pull this repo, update everything, apply it
+
+# Its parts, when you need just one
 mise bootstrap             # apply everything
 mise bootstrap status      # what differs from the repo
 mise up                    # update node, pnpm and the npm CLIs
@@ -59,7 +62,7 @@ Then run `mise run dot:doctor`. Its **Outside the repo** section lists every too
 | `home/` | Dotfiles, mirrored into `$HOME` by symlinks |
 | `claude/` | Claude Code settings (enforced + defaults) and the skills list |
 | `plugins/`, `.claude-plugin/` | This repo as a Claude Code plugin marketplace: `stack`, `ios`, `android`, `qruto` |
-| `tasks/dot/` | Small shell tasks: `skills`, `skills-save`, `doctor`, `macos`, `macos-system` |
+| `tasks/dot/` | Small shell tasks: `sync`, `skills`, `skills-save`, `doctor`, `macos`, `macos-system` |
 | `zsh/` | Aliases, functions, PATH hooks, iOS/Android helpers |
 | `.githooks/` | gitleaks pre-commit hook (the repo is public) |
 
