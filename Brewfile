@@ -30,6 +30,7 @@ brew 'zoxide'   # smarter cd
 brew 'actionlint'  # GitHub Actions linter
 brew 'gitleaks'    # secret scanner (pre-commit hook in .githooks)
 brew 'lychee'      # link checker
+brew 'osv-scanner' # known vulnerabilities in dependencies
 brew 'shellcheck'  # shell script linter
 brew 'typos-cli'   # spell checker for code
 brew 'zizmor'      # GitHub Actions security audit
@@ -37,6 +38,7 @@ brew 'zizmor'      # GitHub Actions security audit
 # Media
 brew 'ffmpeg'
 brew 'whisper.cpp'  # local speech-to-text
+brew 'yt-dlp'       # video and audio downloads
 
 # Dev tools
 cask '1password-cli'
@@ -49,6 +51,9 @@ cask 'visual-studio-code'
 
 # iOS — simulators; Claude Code drives them through the `ios` plugin
 brew 'xcodes'  # install and switch Xcode versions: xcodes install --latest --select
+brew 'ios-webkit-debug-proxy'  # inspect Safari and web views on iOS
+tap 'blacktop/tap'
+brew 'blacktop/tap/ipsw', trusted: true  # iOS/macOS firmware research; third-party tap
 
 # Android — emulator testing; Claude Code drives it through the android-cli and `android` plugins
 tap 'android/tap'

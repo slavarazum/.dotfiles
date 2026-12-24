@@ -14,7 +14,7 @@ check "GitHub CLI sign-in" "gh auth login" gh auth status
 check "Vercel CLI sign-in" "vercel login" vercel whoami
 check "1Password CLI connection" "1Password ▸ Settings ▸ Developer ▸ Integrate with 1Password CLI" \
   sh -c 'op account list --format json | grep -q "\"url\""'
-check "CodeRabbit CLI sign-in" "coderabbit auth login" sh -c 'coderabbit auth status | grep -qi "signed in"'
+check "CodeRabbit CLI sign-in" "coderabbit auth login" sh -c 'coderabbit auth status --agent | jq -e .authenticated'
 
 # e.g. "plugin:sentry:sentry: https://mcp.sentry.dev/mcp (HTTP) - ! Needs authentication"
 if command -v claude > /dev/null; then
@@ -65,6 +65,11 @@ managed_copy() {
     if managed "$d" && [ -x "$d/$1" ]; then echo "$d/$1" && break; fi
   done
 }
+# A command that belongs to an app: a link into its bundle, or a script that starts it
+app_command() {
+  case $(realpath "$1") in /Applications/*) return 0 ;; esac
+  head -c 512 "$1" | grep -aq '^/Applications/'
+}
 found=$(echo "$path_dirs" | while read -r dir; do
   managed "$dir" && continue
   find "$dir" -maxdepth 1 \( -type f -o -type l \) -perm -u+x 2> /dev/null | sort
@@ -76,7 +81,7 @@ else
     copy=$(managed_copy "$(basename "$file")")
     if [ -n "$copy" ]; then
       todo "$file duplicates $copy — remove it"
-    else
+    elif ! app_command "$file"; then
       todo "$file isn't from the repo — keep: add it to the Brewfile or config.toml · drop: delete it"
     fi
   done
