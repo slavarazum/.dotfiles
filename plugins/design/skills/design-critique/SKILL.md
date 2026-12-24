@@ -16,7 +16,7 @@ Get structured design feedback across multiple dimensions.
 /design-critique $ARGUMENTS
 ```
 
-Review the design: @$1
+Review the design: $ARGUMENTS
 
 If a Figma URL is provided, pull the design from Figma. If a file is referenced, read it. Otherwise, ask the user to describe or share their design.
 

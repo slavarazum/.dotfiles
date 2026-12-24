@@ -16,7 +16,7 @@ Review code changes with a structured lens on security, performance, correctness
 /code-review <PR URL or file path>
 ```
 
-Review the provided code changes: @$1
+Review the provided code changes: $ARGUMENTS
 
 If no specific file or URL is provided, ask what to review.
 

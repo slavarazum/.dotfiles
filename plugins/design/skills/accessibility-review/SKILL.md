@@ -16,7 +16,7 @@ Audit a design or page for WCAG 2.1 AA accessibility compliance.
 /accessibility-review $ARGUMENTS
 ```
 
-Audit for accessibility: @$1
+Audit for accessibility: $ARGUMENTS
 
 ## WCAG 2.1 AA Quick Reference
 

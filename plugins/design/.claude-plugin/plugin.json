@@ -1,7 +1,7 @@
 {
   "name": "design",
   "version": "1.2.0",
-  "description": "Accelerate design workflows — critique, design system management, UX writing, accessibility audits, research synthesis, and dev handoff. From exploration to pixel-perfect specs. Skills only, without the connectors. Copied from anthropics/knowledge-work-plugins (Apache-2.0).",
+  "description": "Accelerate design workflows — critique, design system management, UX writing, accessibility audits, research synthesis, and dev handoff. From exploration to pixel-perfect specs. Skills only, without the connectors. Copied from anthropics/knowledge-work-plugins (Apache-2.0), with small fixes.",
   "author": {
     "name": "Anthropic"
   }

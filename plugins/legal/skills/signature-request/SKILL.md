@@ -18,7 +18,7 @@ Prepare a document for electronic signature — verify completeness, set signing
 /signature-request $ARGUMENTS
 ```
 
-Prepare for signature: @$1
+Prepare for signature: $ARGUMENTS
 
 ## Workflow
 
