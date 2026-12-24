@@ -5,18 +5,9 @@
   },
   "enabledPlugins": {
     "stack@slavarazum": true,
-    "vercel-plugin@vercel": true,
-    "convex@claude-plugins-official": true,
-    "sentry@claude-plugins-official": true,
-    "resend@claude-plugins-official": true,
     "polar@polar": true,
-    "linear@claude-plugins-official": true,
-    "figma@claude-plugins-official": true,
-    "1password@1password": true,
-    "coderabbit@claude-plugins-official": true,
     "android-cli@android-cli-plugin": true,
     "paper-desktop@paper": true,
-    "legal@synced": false,
     "browser-use@synced": false
   },
   "extraKnownMarketplaces": {
@@ -24,37 +15,22 @@
       "source": {
         "source": "git",
         "url": "https://github.com/paper-design/agent-plugins.git"
-      }
-    },
-    "vercel": {
-      "source": {
-        "source": "github",
-        "repo": "vercel/vercel-plugin"
-      }
-    },
-    "claude-plugins-official": {
-      "source": {
-        "source": "github",
-        "repo": "anthropics/claude-plugins-official"
-      }
+      },
+      "autoUpdate": true
     },
     "android-cli-plugin": {
       "source": {
-        "source": "github",
-        "repo": "android/android-cli-plugin"
-      }
+        "source": "git",
+        "url": "https://github.com/android/android-cli-plugin.git"
+      },
+      "autoUpdate": true
     },
     "polar": {
       "source": {
-        "source": "github",
-        "repo": "polarsource/agent-toolkit"
-      }
-    },
-    "1password": {
-      "source": {
-        "source": "github",
-        "repo": "1Password/1password-claude-plugin"
-      }
+        "source": "git",
+        "url": "https://github.com/polarsource/agent-toolkit.git"
+      },
+      "autoUpdate": true
     }
   }
 }

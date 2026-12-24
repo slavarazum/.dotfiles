@@ -1,31 +1,46 @@
 # What agents can reach
 
 Claude Code gets context and control over the whole stack through plugins (MCP server + skills
-bundled by the vendor), a few MCP servers of our own, CLIs and skills. All of it is declared in this
-repo and applied by `mise bootstrap`.
+bundled by the vendor), a few MCP servers of our own, CLIs and skills. Each thing has one owner:
+
+- **Claude account** — plugins from the Store, plus this repo's `design`, `engineering` and `legal`. They
+  sync by themselves when Claude Code starts, so never list them in `claude/settings.json`.
+- **This repo**, applied by `mise bootstrap` — apps, CLIs, Claude Code settings, the `stack` plugin (its
+  servers run on this Mac) and the few plugins the Store doesn't have.
+- **A project** — what only it needs, such as the `ios` and `android` plugins.
 
 ## Services
 
 | Service | How agents reach it | Declared in |
 | --- | --- | --- |
-| Vercel | `vercel-plugin` (MCP, skills, deploy/env commands) + `vercel` CLI | `claude/settings.json`, `config.toml` |
-| Convex | `convex` plugin (starts `convex mcp`); each project's own `convex` dependency | `claude/settings.json` |
-| Sentry | `sentry` plugin (issues, traces, Seer) | `claude/settings.json` |
-| Resend | `resend` plugin (domains, templates, logs; sending asks first) | `claude/settings.json` |
+| Vercel | `vercel` plugin (MCP, skills, deploy/env commands) + `vercel` CLI | Claude account, `config.toml` |
+| Convex | `convex` plugin (starts `convex mcp`); each project's own `convex` dependency | Claude account |
+| Sentry | `sentry` plugin (issues, traces, Seer) | Claude account |
+| Resend | `resend` plugin (domains, templates, logs; sending asks first) | Claude account |
 | Polar | `polar` plugin (production + sandbox servers) | `claude/settings.json` |
-| Linear | `linear` plugin | `claude/settings.json` |
-| Figma | `figma` plugin (design context, canvas) | `claude/settings.json` |
-| 1Password | `1password` plugin (secret names, never values) + `op` CLI | `claude/settings.json`, Brewfile |
-| CodeRabbit | `coderabbit` plugin (`/coderabbit:code-review`) + CLI | `claude/settings.json`, Brewfile |
+| Linear | `linear` plugin | Claude account |
+| Figma | `figma` plugin (design context, canvas) | Claude account |
+| 1Password | `1password` plugin (secret names, never values) + `op` CLI | Claude account, Brewfile |
+| CodeRabbit | `coderabbit` plugin (`/coderabbit:code-review`) + CLI | Claude account, Brewfile |
 | GitHub | `gh` CLI — cheaper for agents than an MCP server | Brewfile |
 | Better Auth | `better-auth-docs` MCP + skills | `plugins/stack`, `claude/skills.json` |
 | Docs | `nuxt-docs`, `vue-docs`, `motion`, `threejs-resources` MCP servers | `plugins/stack` |
 | Code health | `fallow` MCP + CLI | `plugins/stack`, `config.toml` |
+| Design, engineering, legal | skills only: copies of Anthropic's plugins without their connectors | Claude account, from `plugins/` here |
 | Browsers, devices | see [devices.md](devices.md) | `plugins/stack`, `plugins/ios`, `plugins/android` |
 
 claude.ai connectors are switched off inside Claude Code (`ENABLE_CLAUDEAI_MCP_SERVERS=false` in
 `claude/settings.json`), so each service is connected once — through its plugin. They still work on
 claude.ai and in the mobile app.
+
+## One-time setup of the Claude account
+
+Once per account, not per Mac:
+
+- In the Store: Vercel, Convex, Sentry, Resend, 1Password, Linear, Figma, CodeRabbit, Modern Web Guidance,
+  Frontend Design
+- On claude.ai ▸ Customize ▸ Plugins ▸ Add marketplace: `slavarazum/.dotfiles` with **Sync automatically**,
+  then install `design`, `engineering` and `legal` from it (the rest of this repo's plugins need the Mac)
 
 ## One-time sign-ins
 

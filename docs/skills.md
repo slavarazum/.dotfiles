@@ -1,6 +1,6 @@
 # Skills: what you have, by task
 
-111 skills are installed (`claude/skills.json`), plus the ones that come with plugins. Claude picks them
+108 skills are listed in `claude/skills.json`, plus the ones that come with plugins. Claude picks them
 up from what you ask, but naming one makes sure it's used: "use `tdd`", or `/tdd`. The ones marked ★
 are the ones you've used most.
 
@@ -101,6 +101,8 @@ mise run dot:skills-save                # record it in claude/skills.json
 mise run dot:skills --prune             # remove what the list doesn't have
 ```
 
-`find-skills` searches for new ones. Removed on purpose, easy to bring back: the sales-team marketing
-set (`coreyhaines31/marketingskills`: ads, cold-email, revops, …), extra style packs from
-`Leonxlnx/taste-skill`, and skills for tools you don't use (Pinia, VitePress, NuxtHub, Regle).
+Don't list a skill that a plugin already brings (`modern-web-guidance`, `frontend-design`).
+
+Removed on purpose, easy to bring back: the sales-team marketing set (`coreyhaines31/marketingskills`:
+ads, cold-email, revops, …), extra style packs from `Leonxlnx/taste-skill`, and skills for tools you
+don't use (Pinia, VitePress, NuxtHub, Regle).

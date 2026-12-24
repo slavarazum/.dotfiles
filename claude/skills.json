@@ -1,23 +1,9 @@
 {
   "agents": [
-    "amp",
     "claude-code",
-    "cline",
-    "codex",
-    "cursor",
-    "droid",
-    "gemini-cli",
-    "github-copilot",
-    "kilo",
-    "kimi-code-cli",
-    "opencode",
-    "warp",
-    "zed"
+    "cursor"
   ],
   "sources": {
-    "GoogleChrome/modern-web-guidance": [
-      "modern-web-guidance"
-    ],
     "Leonxlnx/taste-skill": [
       "design-taste-frontend"
     ],
@@ -33,9 +19,6 @@
       "vite",
       "vitest",
       "vue"
-    ],
-    "anthropics/skills": [
-      "frontend-design"
     ],
     "better-auth/skills": [
       "better-auth-best-practices",
@@ -161,9 +144,6 @@
     "vercel-labs/portless": [
       "oauth",
       "portless"
-    ],
-    "vercel-labs/skills": [
-      "find-skills"
     ],
     "vercel-labs/vgpu": [
       "vgpu"
