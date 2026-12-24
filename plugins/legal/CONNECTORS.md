@@ -4,11 +4,11 @@
 
 Plugin files use `~~category` as a placeholder for whatever tool the user connects in that category. For example, `~~cloud storage` might mean Box, Egnyte, or any other storage provider with an MCP server.
 
-Plugins are **tool-agnostic** — they describe workflows in terms of categories (cloud storage, chat, office suite, etc.) rather than specific products. The `.mcp.json` pre-configures specific MCP servers, but any MCP server in that category works.
+Plugins are **tool-agnostic** — they describe workflows in terms of categories (cloud storage, chat, office suite, etc.) rather than specific products. This copy ships no MCP servers: a skill uses whatever you have connected in that category and works without it too.
 
 ## Connectors for this plugin
 
-| Category | Placeholder | Included servers | Other options |
+| Category | Placeholder | Example servers | Other options |
 |----------|-------------|-----------------|---------------|
 | Calendar | `~~calendar` | Google Calendar | Microsoft 365 |
 | Chat | `~~chat` | Slack | Microsoft Teams |

@@ -18,7 +18,7 @@ Review a contract against your organization's negotiation playbook. Analyze each
 /review-contract <contract file or URL>
 ```
 
-Review the contract: @$1
+Review the contract: $ARGUMENTS
 
 ## Workflow
 

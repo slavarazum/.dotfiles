@@ -16,7 +16,7 @@ Generate comprehensive developer handoff documentation from a design.
 /design-handoff $ARGUMENTS
 ```
 
-Generate handoff specs for: @$1
+Generate handoff specs for: $ARGUMENTS
 
 If a Figma URL is provided, pull the design from Figma. Otherwise, work from the provided description or screenshot.
 
