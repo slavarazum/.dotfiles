@@ -1,0 +1,25 @@
+#!/bin/sh
+#MISE description="Bring this Mac up to date: pull this repo, update apps, CLIs and skills, then apply everything"
+# Claude Code plugins update themselves, so they aren't here.
+set -u
+
+failed=
+step() {
+  name=$1
+  shift
+  printf '\n== %s\n' "$name"
+  "$@" || failed="$failed
+! $name failed — re-run: $*"
+}
+
+# In a function, so the pull can safely replace this file while it runs
+main() {
+  step "This repo" git -C "${MISE_CONFIG_DIR:-$HOME/.config/mise}" pull --ff-only origin main
+  step "Apps and native CLIs" brew upgrade
+  step "Runtimes and npm CLIs" mise up
+  step "Skills" skills update -g
+  step "Apply the repo" mise bootstrap
+  [ -z "$failed" ] || { echo "$failed" && exit 1; }
+}
+main
+exit

@@ -44,7 +44,7 @@ brew 'yt-dlp'       # video and audio downloads
 cask '1password-cli'
 cask 'claude-code'
 cask 'coderabbit'   # AI code review CLI (coderabbit plugin: /coderabbit:code-review)
-cask 'cursor'
+cask 'grok-build-app'  # Cursor, under its new name
 cask 'ghostty'
 cask 'ngrok'
 cask 'visual-studio-code'

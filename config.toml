@@ -3,6 +3,7 @@
 #   mise bootstrap            apply everything (safe to re-run; --dry-run previews)
 #   mise bootstrap status     what differs from this file
 #   mise up                   update node, pnpm and the CLIs below
+#   mise run dot:sync         all of it: pull this repo, update everything, apply
 #
 # Docs: https://mise.jdx.dev/bootstrap.html · https://mise.jdx.dev/dotfiles.html
 
@@ -62,7 +63,7 @@ pre-dotfiles = "install -d -m 700 ~/.ssh ~/.ssh/config.d ~/.ssh/sockets"
 "~/.claude/settings.json/defaults" = { source = "claude/defaults.json", merge = "missing" }
 
 # --- Last step of every bootstrap ---------------------------------------------
-# More tasks live in tasks/dot/: skills, skills-save, doctor, macos, macos-system
+# More tasks live in tasks/dot/: sync, skills, skills-save, doctor, macos, macos-system
 
 [tasks.bootstrap]
 description = "Finish a bootstrap: skills, repo hooks, then sign-ins and anything installed outside the repo"
