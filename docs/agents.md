@@ -1,10 +1,12 @@
 # What agents can reach
 
 Claude Code gets context and control over the whole stack through plugins (MCP server + skills
-bundled by the vendor), a few MCP servers of our own, CLIs and skills. Each thing has one owner:
+bundled by the vendor), a few MCP servers of our own, CLIs and skills. Vendors' work is used from its
+source, so it updates itself; this repo only adds settings on top and never holds copies. Each thing has
+one owner:
 
-- **Claude account** — plugins from the Store, plus this repo's `design`, `engineering` and `legal`. They
-  sync by themselves when Claude Code starts, so never list them in `claude/settings.json`.
+- **Claude account** — plugins from the Store. They sync by themselves when Claude Code starts, so never
+  list them in `claude/settings.json` → `enabledPlugins`.
 - **This repo**, applied by `mise bootstrap` — apps, CLIs, Claude Code settings, the `stack` plugin (its
   servers run on this Mac) and the few plugins the Store doesn't have.
 - **A project** — what only it needs, such as the `ios` and `android` plugins.
@@ -26,21 +28,23 @@ bundled by the vendor), a few MCP servers of our own, CLIs and skills. Each thin
 | Better Auth | `better-auth-docs` MCP + skills | `plugins/stack`, `claude/skills.json` |
 | Docs | `nuxt-docs`, `vue-docs`, `motion`, `threejs-resources` MCP servers | `plugins/stack` |
 | Code health | `fallow` MCP + CLI | `plugins/stack`, `config.toml` |
-| Design, engineering, legal | skills only: copies of Anthropic's plugins without their connectors | Claude account, from `plugins/` here |
+| Design, engineering, legal | Anthropic's plugins, skills only: their connectors are blocked | Claude account, `deniedMcpServers` in `claude/settings.json` |
 | Browsers, devices | see [devices.md](devices.md) | `plugins/stack`, `plugins/ios`, `plugins/android` |
 
 claude.ai connectors are switched off inside Claude Code (`ENABLE_CLAUDEAI_MCP_SERVERS=false` in
 `claude/settings.json`), so each service is connected once — through its plugin. They still work on
 claude.ai and in the mobile app.
 
+`deniedMcpServers` does the same for plugins wanted only for their skills: it blocks a plugin's own
+servers by name (`plugin:legal:slack`), so the skills keep updating and the separate Linear and Figma
+plugins still work. If an update brings a new connector, add its name there (`claude mcp list` shows it).
+
 ## One-time setup of the Claude account
 
 Once per account, not per Mac:
 
 - In the Store: Vercel, Convex, Sentry, Resend, 1Password, Linear, Figma, CodeRabbit, Modern Web Guidance,
-  Frontend Design
-- On claude.ai ▸ Customize ▸ Plugins ▸ Add marketplace: `slavarazum/.dotfiles` with **Sync automatically**,
-  then install `design`, `engineering` and `legal` from it (the rest of this repo's plugins need the Mac)
+  Frontend Design, Design, Engineering, Legal
 
 ## One-time sign-ins
 
