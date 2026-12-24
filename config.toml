@@ -62,7 +62,7 @@ pre-dotfiles = "install -d -m 700 ~/.ssh ~/.ssh/config.d ~/.ssh/sockets"
 "~/.claude/settings.json/defaults" = { source = "claude/defaults.json", merge = "missing" }
 
 # --- Last step of every bootstrap ---------------------------------------------
-# More tasks live in tasks/dot/: claude, skills, skills-save, doctor, macos, macos-system
+# More tasks live in tasks/dot/: skills, skills-save, doctor, macos, macos-system
 
 [tasks.bootstrap]
 description = "Finish a bootstrap: skills, repo hooks, then sign-ins and anything installed outside the repo"
@@ -72,7 +72,9 @@ run = [
   "chflags nohidden ~/Library",
   # gitleaks pre-commit hook for this repo (it's public)
   "git -C ~/.config/mise config core.hooksPath .githooks",
-  "mise run dot:claude",
+  # This repo is a plugin marketplace; Claude Code itself installs what claude/settings.json enables.
+  # It needs the real path: a marketplace isn't read through a symlink
+  "command -v claude > /dev/null && claude plugin marketplace add \"$(cd ~/.config/mise && pwd -P)\" || true",
   "mise run dot:skills",
   "mise run dot:doctor",
 ]

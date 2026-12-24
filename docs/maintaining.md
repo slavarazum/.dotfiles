@@ -10,7 +10,8 @@
 | A Mac app or native CLI | `Brewfile`: `brew bundle add package_name --file ~/.config/mise/Brewfile` (`--cask` for apps; third-party casks get `trusted: true`) | `mise bootstrap` |
 | A runtime or npm-based CLI | `config.toml` → `[tools]`: `mise use -g npm:package_name` | nothing: it installs the tool and writes the line |
 | A dotfile | `home/<path as in $HOME>`. Inside `.config`, `.claude` or `.ssh` that's all; a new top-level file also needs a line in `config.toml` → `[dotfiles]` | `mise bootstrap` |
-| A Claude Code plugin | `claude/settings.json` → `enabledPlugins` (+ `extraKnownMarketplaces` for a new marketplace) | `mise bootstrap`, restart Claude Code |
+| A Claude Code plugin | The Store in the Claude app; it syncs to every Mac | restart Claude Code |
+| A plugin the Store doesn't have | `claude/settings.json` → `enabledPlugins` + `extraKnownMarketplaces` (an HTTPS `git` source, `autoUpdate`) | `mise bootstrap`, restart Claude Code |
 | An MCP server | `plugins/stack/.mcp.json` (or `plugins/ios`, `plugins/android`), and bump `version` in that plugin's `plugin.json` | `claude plugin update stack@slavarazum` |
 | A skill | `skills add <repo> -g -s <name>` | `mise run dot:skills-save`, commit |
 | A shell alias or function | `zsh/*.zsh` (oh-my-zsh loads them as `ZSH_CUSTOM`) | `exec zsh` |
@@ -56,8 +57,8 @@ Then run `mise run dot:doctor`. Its **Outside the repo** section lists every too
 | `bootstrap.sh` | Fresh Mac: Homebrew, mise, then `mise bootstrap --from` this repo |
 | `home/` | Dotfiles, mirrored into `$HOME` by symlinks |
 | `claude/` | Claude Code settings (enforced + defaults) and the skills list |
-| `plugins/`, `.claude-plugin/` | This repo as a Claude Code plugin marketplace: `stack`, `ios`, `android` |
-| `tasks/dot/` | Small shell tasks: `claude`, `skills`, `skills-save`, `doctor`, `macos`, `macos-system` |
+| `plugins/`, `.claude-plugin/` | This repo as a Claude Code plugin marketplace: `stack`, `ios`, `android`, `qruto`, `design`, `engineering`, `legal` |
+| `tasks/dot/` | Small shell tasks: `skills`, `skills-save`, `doctor`, `macos`, `macos-system` |
 | `zsh/` | Aliases, functions, PATH hooks, iOS/Android helpers |
 | `.githooks/` | gitleaks pre-commit hook (the repo is public) |
 

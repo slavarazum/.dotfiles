@@ -24,6 +24,21 @@
       "name": "qruto",
       "source": "./plugins/qruto",
       "description": "Qruto Silver theme for the desktop app: polished titanium behind frosted glass, the Q and its signal lamp. Enable per project."
+    },
+    {
+      "name": "design",
+      "source": "./plugins/design",
+      "description": "Anthropic's Design skills without the connectors: critique, accessibility, UX copy, design systems, research, handoff"
+    },
+    {
+      "name": "engineering",
+      "source": "./plugins/engineering",
+      "description": "Anthropic's Engineering skills without the connectors: architecture, debugging, code review, incidents, docs, tech debt"
+    },
+    {
+      "name": "legal",
+      "source": "./plugins/legal",
+      "description": "Anthropic's Legal skills without the connectors: contracts, NDAs, compliance, risk, briefs"
     }
   ]
 }
