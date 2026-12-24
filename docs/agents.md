@@ -38,6 +38,7 @@ claude.ai and in the mobile app.
 `deniedMcpServers` does the same for plugins wanted only for their skills: it blocks a plugin's own
 servers by name (`plugin:legal:slack`), so the skills keep updating and the separate Linear and Figma
 plugins still work. If an update brings a new connector, add its name there (`claude mcp list` shows it).
+Bootstrap replaces the whole list, so an entry made only in `~/.claude/settings.json` won't last.
 
 ## One-time setup of the Claude account
 
