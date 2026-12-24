@@ -3,13 +3,6 @@ export DOTFILES="${${:-$HOME/.config/mise}:A}"
 
 # Homebrew and mise shims come from .zprofile (login shells)
 
-# Grok CLI (its installer appends a block here; kept tidy by hand). The fpath
-# entry must come before oh-my-zsh, which runs compinit once for everything.
-if [[ -d "$HOME/.grok" ]]; then
-  export PATH="$HOME/.grok/bin:$PATH"
-  fpath=("$HOME/.grok/completions/zsh" $fpath)
-fi
-
 # --- oh-my-zsh ---------------------------------------------------------------
 
 export ZSH="$HOME/.oh-my-zsh"
