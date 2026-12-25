@@ -118,6 +118,9 @@
       "triage",
       "writing-for-agents"
     ],
+    "motiondivision/ai-kit/plugins/motion": [
+      "motion"
+    ],
     "onmax/nuxt-skills": [
       "nuxt-better-auth",
       "nuxt-content",

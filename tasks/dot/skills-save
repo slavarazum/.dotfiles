@@ -5,10 +5,14 @@ set -eu
 manifest="${MISE_CONFIG_DIR:-$HOME/.config/mise}/claude/skills.json"
 lock="$HOME/.agents/.skill-lock.json"
 
-jq --slurpfile old "$manifest" '{
-  agents: $old[0].agents,
-  sources: (.skills | to_entries | group_by(.value.source)
-    | map({ key: .[0].value.source, value: (map(.key) | sort) }) | from_entries)
-}' "$lock" > "$manifest.tmp"
+# The lock's source has no subfolder (owner/repo/folder), so keep the listed one while the skill still comes from it
+jq --slurpfile old "$manifest" '
+  ([$old[0].sources | to_entries[] | .key as $source | .value[] | { key: ., value: $source }] | from_entries) as $listed
+  | {
+    agents: $old[0].agents,
+    sources: (.skills | to_entries
+      | map(.value as $skill | { name: .key, source: ($listed[.key] // $skill.source | . as $listed_source | if ("\($skill.source)/\($skill.skillPath)" | startswith($listed_source + "/")) then . else $skill.source end) })
+      | group_by(.source) | map({ key: .[0].source, value: (map(.name) | sort) }) | from_entries)
+  }' "$lock" > "$manifest.tmp"
 mv "$manifest.tmp" "$manifest"
 echo "✓ $(jq '[.sources[]] | add | length' "$manifest") skills from $(jq '.sources | length' "$manifest") sources → claude/skills.json"
