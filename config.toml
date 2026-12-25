@@ -58,12 +58,13 @@ pre-dotfiles = "install -d -m 700 ~/.ssh ~/.ssh/config.d ~/.ssh/sockets"
 "~/.hushlogin" = { source = "home/.hushlogin", mode = "symlink" }
 
 # Claude Code rewrites its settings file, so keys are merged into it instead:
-# settings.json is enforced (the repo wins), defaults.json only fills what's missing
+# settings.json and blocked-connectors.json are enforced (the repo wins), defaults.json only fills what's missing
 "~/.claude/settings.json/enforced" = { source = "claude/settings.json", merge = true }
+"~/.claude/settings.json/connectors" = { source = "claude/blocked-connectors.json", merge = true }
 "~/.claude/settings.json/defaults" = { source = "claude/defaults.json", merge = "missing" }
 
 # --- Last step of every bootstrap ---------------------------------------------
-# More tasks live in tasks/dot/: sync, skills, skills-save, doctor, macos, macos-system
+# More tasks live in tasks/dot/: sync, connectors, skills, skills-save, doctor, macos, macos-system
 
 [tasks.bootstrap]
 description = "Finish a bootstrap: skills, repo hooks, then sign-ins and anything installed outside the repo"

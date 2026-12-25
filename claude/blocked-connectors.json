@@ -1,0 +1,109 @@
+{
+  "deniedMcpServers": [
+    {
+      "serverName": "plugin:design:asana"
+    },
+    {
+      "serverName": "plugin:design:atlassian"
+    },
+    {
+      "serverName": "plugin:design:figma"
+    },
+    {
+      "serverName": "plugin:design:gmail"
+    },
+    {
+      "serverName": "plugin:design:google calendar"
+    },
+    {
+      "serverName": "plugin:design:intercom"
+    },
+    {
+      "serverName": "plugin:design:linear"
+    },
+    {
+      "serverName": "plugin:design:notion"
+    },
+    {
+      "serverName": "plugin:design:slack"
+    },
+    {
+      "serverName": "plugin:engineering:asana"
+    },
+    {
+      "serverName": "plugin:engineering:atlassian"
+    },
+    {
+      "serverName": "plugin:engineering:datadog"
+    },
+    {
+      "serverName": "plugin:engineering:github"
+    },
+    {
+      "serverName": "plugin:engineering:gmail"
+    },
+    {
+      "serverName": "plugin:engineering:google calendar"
+    },
+    {
+      "serverName": "plugin:engineering:linear"
+    },
+    {
+      "serverName": "plugin:engineering:notion"
+    },
+    {
+      "serverName": "plugin:engineering:pagerduty"
+    },
+    {
+      "serverName": "plugin:engineering:slack"
+    },
+    {
+      "serverName": "plugin:legal:atlassian"
+    },
+    {
+      "serverName": "plugin:legal:box"
+    },
+    {
+      "serverName": "plugin:legal:docusign"
+    },
+    {
+      "serverName": "plugin:legal:egnyte"
+    },
+    {
+      "serverName": "plugin:legal:gmail"
+    },
+    {
+      "serverName": "plugin:legal:google calendar"
+    },
+    {
+      "serverName": "plugin:legal:slack"
+    },
+    {
+      "serverName": "plugin:productivity:asana"
+    },
+    {
+      "serverName": "plugin:productivity:atlassian"
+    },
+    {
+      "serverName": "plugin:productivity:clickup"
+    },
+    {
+      "serverName": "plugin:productivity:gmail"
+    },
+    {
+      "serverName": "plugin:productivity:google calendar"
+    },
+    {
+      "serverName": "plugin:productivity:linear"
+    },
+    {
+      "serverName": "plugin:productivity:monday"
+    },
+    {
+      "serverName": "plugin:productivity:notion"
+    },
+    {
+      "serverName": "plugin:productivity:slack"
+    }
+  ]
+}

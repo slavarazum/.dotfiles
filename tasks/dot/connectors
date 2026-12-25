@@ -1,0 +1,29 @@
+#!/bin/sh
+#MISE description="Connectors blocked inside plugins: list them, or turn one on or off (dot:connectors on productivity:notion)"
+set -eu
+
+repo="${MISE_CONFIG_DIR:-$HOME/.config/mise}"
+list="$repo/claude/blocked-connectors.json"
+names=$(jq -r '.deniedMcpServers[].serverName | ltrimstr("plugin:")' "$list")
+
+fail() { echo "$1" >&2; exit 1; }
+
+case "${1:-}" in
+  "") echo "$names"; exit ;;
+  on)
+    echo "$names" | grep -Fxq -- "${2:-}" || fail "Not blocked: ${2:-(no name given)}"
+    names=$(echo "$names" | grep -Fxv -- "$2" || true)
+    ;;
+  off)
+    case "${2:-}" in ?*:?*) ;; *) fail "Name it as plugin:connector" ;; esac
+    names=$(printf '%s\n%s\n' "$names" "$2" | sort -u)
+    ;;
+  *) fail "Usage: mise run dot:connectors [on|off plugin:connector]" ;;
+esac
+
+echo "$names" | jq -Rn '{deniedMcpServers: [inputs | select(. != "") | {serverName: "plugin:\(.)"}]}' > "$list.new"
+cp "$list" "$list.old"
+mv "$list.new" "$list"
+mise bootstrap --only dotfiles --yes || { mv "$list.old" "$list"; fail "Not applied, so the list is back as it was"; }
+rm "$list.old"
+echo "✓ $2 is $1 in new Claude Code sessions. Commit $list to keep it on every Mac."

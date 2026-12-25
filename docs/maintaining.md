@@ -12,15 +12,15 @@
 | A dotfile | `home/<path as in $HOME>`. Inside `.config`, `.claude` or `.ssh` that's all; a new top-level file also needs a line in `config.toml` → `[dotfiles]` | `mise bootstrap` |
 | A Claude Code plugin | The Store in the Claude app; it syncs to every Mac | restart Claude Code |
 | A plugin the Store doesn't have | `claude/settings.json` → `enabledPlugins` + `extraKnownMarketplaces` (an HTTPS `git` source, `autoUpdate`) | `mise bootstrap`, restart Claude Code |
-| A plugin's skills without its connectors | The plugin as above + its servers in `claude/settings.json` → `deniedMcpServers`; never a copy | `mise bootstrap`, restart Claude Code |
+| A plugin's skills without its connectors | The plugin as above, never a copy; then `mise run dot:connectors off plugin:connector` for each | restart Claude Code |
 | An MCP server | `plugins/stack/.mcp.json` (or `plugins/ios`, `plugins/android`), and bump `version` in that plugin's `plugin.json` | `claude plugin update stack@slavarazum` |
 | A skill | `skills add <repo> -g -s <name>` | `mise run dot:skills-save`, commit |
 | A shell alias or function | `zsh/*.zsh` (oh-my-zsh loads them as `ZSH_CUSTOM`) | `exec zsh` |
 | A macOS preference | `config.macos.toml` | `mise run dot:macos` |
 | Machine-only settings | untracked `~/.zshrc.local`, `~/.gitconfig.local`, `~/.ssh/config.d/*.conf` | — |
 
-Claude Code rewrites `~/.claude/settings.json`, so it isn't symlinked. mise merges two files into it:
-`claude/settings.json` is enforced (the repo's value wins for the keys it lists) and
+Claude Code rewrites `~/.claude/settings.json`, so it isn't symlinked. mise merges three files into it:
+`claude/settings.json` and `claude/blocked-connectors.json` are enforced (the repo's value wins for the keys they list) and
 `claude/defaults.json` only fills in keys that are missing, so preferences you change locally stay.
 
 ## Commands
@@ -60,9 +60,9 @@ Then run `mise run dot:doctor`. Its **Outside the repo** section lists every too
 | `Brewfile` | Apps and native CLIs |
 | `bootstrap.sh` | Fresh Mac: Homebrew, mise, then `mise bootstrap --from` this repo |
 | `home/` | Dotfiles, mirrored into `$HOME` by symlinks |
-| `claude/` | Claude Code settings (enforced + defaults) and the skills list |
-| `plugins/`, `.claude-plugin/` | This repo as a Claude Code plugin marketplace: `stack`, `ios`, `android`, `qruto` |
-| `tasks/dot/` | Small shell tasks: `sync`, `skills`, `skills-save`, `doctor`, `macos`, `macos-system` |
+| `claude/` | Claude Code settings (enforced + defaults), blocked connectors and the skills list |
+| `plugins/`, `.claude-plugin/` | This repo as a Claude Code plugin marketplace: `stack`, `ios`, `android` |
+| `tasks/dot/` | Small shell tasks: `sync`, `connectors`, `skills`, `skills-save`, `doctor`, `macos`, `macos-system` |
 | `zsh/` | Aliases, functions, PATH hooks, iOS/Android helpers |
 | `.githooks/` | gitleaks pre-commit hook (the repo is public) |
 
