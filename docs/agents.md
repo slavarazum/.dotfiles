@@ -28,17 +28,25 @@ one owner:
 | Better Auth | `better-auth-docs` MCP + skills | `plugins/stack`, `claude/skills.json` |
 | Docs | `nuxt-docs`, `vue-docs`, `motion`, `threejs-resources` MCP servers | `plugins/stack` |
 | Code health | `fallow` MCP + CLI | `plugins/stack`, `config.toml` |
-| Design, engineering, legal | Anthropic's plugins, skills only: their connectors are blocked | Claude account, `deniedMcpServers` in `claude/settings.json` |
+| Design, engineering, legal, productivity | Anthropic's plugins, skills only: their connectors are blocked | Claude account, `claude/blocked-connectors.json` |
 | Browsers, devices | see [devices.md](devices.md) | `plugins/stack`, `plugins/ios`, `plugins/android` |
 
 claude.ai connectors are switched off inside Claude Code (`ENABLE_CLAUDEAI_MCP_SERVERS=false` in
 `claude/settings.json`), so each service is connected once — through its plugin. They still work on
 claude.ai and in the mobile app.
 
-`deniedMcpServers` does the same for plugins wanted only for their skills: it blocks a plugin's own
-servers by name (`plugin:legal:slack`), so the skills keep updating and the separate Linear and Figma
-plugins still work. If an update brings a new connector, add its name there (`claude mcp list` shows it).
-Bootstrap replaces the whole list, so an entry made only in `~/.claude/settings.json` won't last.
+Some plugins are wanted only for their skills. `claude/blocked-connectors.json` blocks their own
+connectors by name, so the skills keep updating and separate plugins (Linear, Figma) still work:
+
+```sh
+mise run dot:connectors                             # what is blocked
+mise run dot:connectors on productivity:notion      # turn one on
+mise run dot:connectors off productivity:notion     # and off again
+```
+
+It takes effect in new sessions. If an update brings a new connector, turn it off the same way
+(`claude mcp list` shows it). Bootstrap replaces the whole list, so an entry made only in
+`~/.claude/settings.json` won't last.
 
 ## One-time setup of the Claude account
 
