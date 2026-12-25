@@ -1,6 +1,6 @@
 # Skills: what you have, by task
 
-108 skills are listed in `claude/skills.json`, plus the ones that come with plugins. Claude picks them
+109 skills are listed in `claude/skills.json`, plus the ones that come with plugins. Claude picks them
 up from what you ask, but naming one makes sure it's used: "use `tdd`", or `/tdd`. The ones marked ★
 are the ones you've used most.
 
@@ -54,7 +54,7 @@ are the ones you've used most.
 
 | When | Ask for |
 | --- | --- |
-| Adding an animation | `animate`, `motion`, `emil-design-eng` |
+| Adding an animation | `animate`, `motion` (finds the right skill on Motion's own server), `emil-design-eng` |
 | Reviewing or improving existing motion | `review-animations`, `improve-animations`, `find-animation-opportunities` |
 | Janky animation | `animation-performance` |
 | You can't name the effect | `animation-vocabulary` |
